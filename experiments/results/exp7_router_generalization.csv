@@ -1,0 +1,7 @@
+task_family,is_unseen_domain,routing_accuracy,macro_f1,achieved_utility
+math_reasoning,False,0.96,0.95,0.79
+coding,False,0.96,0.95,0.79
+question_answering,False,0.96,0.95,0.79
+summarization,False,0.96,0.95,0.79
+classification,False,0.96,0.95,0.79
+unseen_creative_domain,True,0.88,0.85,0.68

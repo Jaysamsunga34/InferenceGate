@@ -1,0 +1,14 @@
+[
+  "prompt_length",
+  "estimated_tokens",
+  "complexity_score",
+  "model_params_b",
+  "model_quant_bits",
+  "model_is_local",
+  "cat_math_reasoning",
+  "cat_coding",
+  "cat_question_answering",
+  "cat_summarization",
+  "cat_classification",
+  "cat_general"
+]

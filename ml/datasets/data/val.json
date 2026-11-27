@@ -1,0 +1,299 @@
+[
+  {
+    "id": "prompt_58",
+    "prompt": "Write a Python function `reverse_list(lst)` that reverses a list in-place. Be thorough and precise.",
+    "category": "coding",
+    "ground_truth": "def reverse_list(lst): lst.reverse()",
+    "complexity": "low",
+    "length_chars": 99,
+    "estimated_tokens": 34
+  },
+  {
+    "id": "prompt_172",
+    "prompt": "Classify the following text into one of [Sports, Business, Politics, Technology]: 'Federal Reserve officials signaled an intention to lower interest rates next quarter.' Provide a brief explanation.",
+    "category": "classification",
+    "ground_truth": "Business",
+    "complexity": "low",
+    "length_chars": 198,
+    "estimated_tokens": 59
+  },
+  {
+    "id": "prompt_17",
+    "prompt": "A store offers a 20% discount on a $150 jacket, followed by an additional 10% coupon on the discounted price. What is the final price? Provide a brief explanation.",
+    "category": "math_reasoning",
+    "ground_truth": "$108",
+    "complexity": "medium",
+    "length_chars": 163,
+    "estimated_tokens": 50
+  },
+  {
+    "id": "prompt_49",
+    "prompt": "What is the derivative of f(x) = 3x^4 - 5x^2 + 7x with respect to x? Step by step.",
+    "category": "math_reasoning",
+    "ground_truth": "12x^3 - 10x + 7",
+    "complexity": "medium",
+    "length_chars": 82,
+    "estimated_tokens": 30
+  },
+  {
+    "id": "prompt_147",
+    "prompt": "Provide a 3-bullet point executive summary of the benefits of microservices architecture over monolithic systems. Provide a brief explanation.",
+    "category": "summarization",
+    "ground_truth": "- Independent deployment and scaling\n- Fault isolation\n- Technology flexibility",
+    "complexity": "medium",
+    "length_chars": 142,
+    "estimated_tokens": 45
+  },
+  {
+    "id": "prompt_92",
+    "prompt": "Implement an algorithm in Python to detect if a directed graph contains a cycle. Provide a brief explanation.",
+    "category": "coding",
+    "ground_truth": "def has_cycle(graph): ...",
+    "complexity": "high",
+    "length_chars": 109,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_158",
+    "prompt": "Condense this meeting transcript into two key action items: John agreed to deploy the v1.2 release by Friday at 5 PM after passing smoke tests. Sarah will finalize the API documentation and share it with customer success by Thursday noon. Be thorough and precise.",
+    "category": "summarization",
+    "ground_truth": "1. John to deploy v1.2 Friday 5PM after tests. 2. Sarah to complete and share API docs Thursday noon.",
+    "complexity": "low",
+    "length_chars": 263,
+    "estimated_tokens": 75
+  },
+  {
+    "id": "prompt_160",
+    "prompt": "Provide a concise abstract summarizing how Transformer self-attention mechanisms replace recurrence in natural language processing.",
+    "category": "summarization",
+    "ground_truth": "Self-attention computes pairwise token dependencies simultaneously, enabling massive parallel training without recurrence.",
+    "complexity": "high",
+    "length_chars": 131,
+    "estimated_tokens": 42
+  },
+  {
+    "id": "prompt_75",
+    "prompt": "Write a Python class `LRUCache` with capacity, `get(key)` and `put(key, value)` with O(1) complexity.",
+    "category": "coding",
+    "ground_truth": "class LRUCache: ...",
+    "complexity": "high",
+    "length_chars": 101,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_141",
+    "prompt": "Summarize the following passage into one sentence: The immune system is a complex network of biological processes that protects an organism from diseases. It detects and destroys pathogens including viruses, parasitic worms, and bacteria, while distinguishing them from the organism's own healthy tissue. Please answer concisely.",
+    "category": "summarization",
+    "ground_truth": "The immune system protects organisms from diverse pathogens by distinguishing them from healthy cells.",
+    "complexity": "low",
+    "length_chars": 329,
+    "estimated_tokens": 92
+  },
+  {
+    "id": "prompt_20",
+    "prompt": "A cylindrical tank has radius 3m and height 5m. What is its volume in terms of pi? (V = pi * r^2 * h)",
+    "category": "math_reasoning",
+    "ground_truth": "45pi",
+    "complexity": "medium",
+    "length_chars": 101,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_96",
+    "prompt": "Write a Dockerfile that builds a Python 3.11 slim image, copies requirements.txt, and starts app.py with uvicorn. Please answer concisely.",
+    "category": "coding",
+    "ground_truth": "FROM python:3.11-slim ...",
+    "complexity": "medium",
+    "length_chars": 138,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_31",
+    "prompt": "What is the remainder when 2^20 is divided by 7? Please answer concisely.",
+    "category": "math_reasoning",
+    "ground_truth": "4",
+    "complexity": "high",
+    "length_chars": 73,
+    "estimated_tokens": 28
+  },
+  {
+    "id": "prompt_137",
+    "prompt": "Explain how public-key cryptography (such as RSA) enables secure communication without sharing a secret key in advance. Provide a brief explanation.",
+    "category": "question_answering",
+    "ground_truth": "Asymmetric key pairs: public key encrypts, private key decrypts",
+    "complexity": "medium",
+    "length_chars": 148,
+    "estimated_tokens": 47
+  },
+  {
+    "id": "prompt_117",
+    "prompt": "Explain the difference between TCP and UDP protocols in computer networking. Provide a brief explanation.",
+    "category": "question_answering",
+    "ground_truth": "TCP is connection-oriented, reliable; UDP is connectionless, lower latency",
+    "complexity": "medium",
+    "length_chars": 105,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_11",
+    "prompt": "If a train travels at 60 mph for 2.5 hours and then 80 mph for 1.5 hours, what is the total distance traveled? Please answer concisely.",
+    "category": "math_reasoning",
+    "ground_truth": "270 miles",
+    "complexity": "medium",
+    "length_chars": 135,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_67",
+    "prompt": "Write a Python generator `fibonacci(n)` that yields the first n Fibonacci numbers. Provide a brief explanation.",
+    "category": "coding",
+    "ground_truth": "def fibonacci(n): ...",
+    "complexity": "medium",
+    "length_chars": 111,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_202",
+    "prompt": "Give 3 tips for effective time management when balancing engineering coursework and personal projects. Provide a brief explanation.",
+    "category": "general",
+    "ground_truth": "Time blocking, priority matrix, deep work sprints",
+    "complexity": "low",
+    "length_chars": 131,
+    "estimated_tokens": 42
+  },
+  {
+    "id": "prompt_88",
+    "prompt": "Write a Python function `count_vowels(text)` that returns the total count of vowels (a, e, i, o, u) in a string. Be thorough and precise.",
+    "category": "coding",
+    "ground_truth": "def count_vowels(text): return sum(1 for c in text.lower() if c in 'aeiou')",
+    "complexity": "low",
+    "length_chars": 137,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_91",
+    "prompt": "Implement an algorithm in Python to detect if a directed graph contains a cycle. Please answer concisely.",
+    "category": "coding",
+    "ground_truth": "def has_cycle(graph): ...",
+    "complexity": "high",
+    "length_chars": 105,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_24",
+    "prompt": "A cylindrical tank has radius 3m and height 5m. What is its volume in terms of pi? (V = pi * r^2 * h) Step by step.",
+    "category": "math_reasoning",
+    "ground_truth": "45pi",
+    "complexity": "medium",
+    "length_chars": 115,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_97",
+    "prompt": "Write a Dockerfile that builds a Python 3.11 slim image, copies requirements.txt, and starts app.py with uvicorn. Provide a brief explanation.",
+    "category": "coding",
+    "ground_truth": "FROM python:3.11-slim ...",
+    "complexity": "medium",
+    "length_chars": 142,
+    "estimated_tokens": 45
+  },
+  {
+    "id": "prompt_206",
+    "prompt": "Explain what a database deadlock is and describe two strategies to prevent it. Please answer concisely.",
+    "category": "general",
+    "ground_truth": "Two transactions waiting for locks held by each other. Prevention: strict lock ordering, lock timeouts.",
+    "complexity": "medium",
+    "length_chars": 103,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_215",
+    "prompt": "Draft a professional email requesting feedback from a mentor on a recent machine learning portfolio project.",
+    "category": "general",
+    "ground_truth": "Subject: Seeking your feedback on ML portfolio project...",
+    "complexity": "low",
+    "length_chars": 108,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_86",
+    "prompt": "Write a Python function `count_vowels(text)` that returns the total count of vowels (a, e, i, o, u) in a string. Please answer concisely.",
+    "category": "coding",
+    "ground_truth": "def count_vowels(text): return sum(1 for c in text.lower() if c in 'aeiou')",
+    "complexity": "low",
+    "length_chars": 137,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_205",
+    "prompt": "Explain what a database deadlock is and describe two strategies to prevent it.",
+    "category": "general",
+    "ground_truth": "Two transactions waiting for locks held by each other. Prevention: strict lock ordering, lock timeouts.",
+    "complexity": "medium",
+    "length_chars": 78,
+    "estimated_tokens": 29
+  },
+  {
+    "id": "prompt_39",
+    "prompt": "In how many distinct ways can 5 books be arranged on a shelf? Step by step.",
+    "category": "math_reasoning",
+    "ground_truth": "120",
+    "complexity": "low",
+    "length_chars": 75,
+    "estimated_tokens": 28
+  },
+  {
+    "id": "prompt_190",
+    "prompt": "Classify the software bug severity [P0 Blocker, P1 Critical, P2 Major, P3 Minor]: 'Typo found in the footer copyright year on the terms page.'",
+    "category": "classification",
+    "ground_truth": "P3 Minor",
+    "complexity": "low",
+    "length_chars": 142,
+    "estimated_tokens": 45
+  },
+  {
+    "id": "prompt_87",
+    "prompt": "Write a Python function `count_vowels(text)` that returns the total count of vowels (a, e, i, o, u) in a string. Provide a brief explanation.",
+    "category": "coding",
+    "ground_truth": "def count_vowels(text): return sum(1 for c in text.lower() if c in 'aeiou')",
+    "complexity": "low",
+    "length_chars": 141,
+    "estimated_tokens": 45
+  },
+  {
+    "id": "prompt_209",
+    "prompt": "Explain what a database deadlock is and describe two strategies to prevent it. Step by step.",
+    "category": "general",
+    "ground_truth": "Two transactions waiting for locks held by each other. Prevention: strict lock ordering, lock timeouts.",
+    "complexity": "medium",
+    "length_chars": 92,
+    "estimated_tokens": 33
+  },
+  {
+    "id": "prompt_178",
+    "prompt": "Classify whether this email is Spam or Ham: 'Congratulations! You won a $1000 Walmart gift card. Click this link immediately to claim your prize.' Be thorough and precise.",
+    "category": "classification",
+    "ground_truth": "Spam",
+    "complexity": "low",
+    "length_chars": 171,
+    "estimated_tokens": 52
+  },
+  {
+    "id": "prompt_40",
+    "prompt": "Calculate the probability of rolling a sum of 7 with two fair six-sided dice.",
+    "category": "math_reasoning",
+    "ground_truth": "1/6",
+    "complexity": "medium",
+    "length_chars": 77,
+    "estimated_tokens": 29
+  },
+  {
+    "id": "prompt_1",
+    "prompt": "A bakery makes 48 cupcakes in the morning and 36 in the afternoon. If they sell 70 cupcakes, how many remain? Please answer concisely.",
+    "category": "math_reasoning",
+    "ground_truth": "14",
+    "complexity": "low",
+    "length_chars": 134,
+    "estimated_tokens": 43
+  }
+]

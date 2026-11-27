@@ -1,0 +1,1415 @@
+[
+  {
+    "id": "prompt_122",
+    "prompt": "What is Amdahl's Law in parallel computing, and what limitation does it describe? Provide a brief explanation.",
+    "category": "question_answering",
+    "ground_truth": "Theoretical speedup is limited by the serial fraction of the task",
+    "complexity": "high",
+    "length_chars": 110,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_195",
+    "prompt": "Explain the concept of quantum superposition using a simple everyday analogy.",
+    "category": "general",
+    "ground_truth": "Coin spinning on a table before it lands",
+    "complexity": "medium",
+    "length_chars": 77,
+    "estimated_tokens": 29
+  },
+  {
+    "id": "prompt_2",
+    "prompt": "A bakery makes 48 cupcakes in the morning and 36 in the afternoon. If they sell 70 cupcakes, how many remain? Provide a brief explanation.",
+    "category": "math_reasoning",
+    "ground_truth": "14",
+    "complexity": "low",
+    "length_chars": 138,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_168",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'The battery lasted only two hours and customer support was completely unhelpful.' Be thorough and precise.",
+    "category": "classification",
+    "ground_truth": "Negative",
+    "complexity": "low",
+    "length_chars": 180,
+    "estimated_tokens": 55
+  },
+  {
+    "id": "prompt_45",
+    "prompt": "What is the derivative of f(x) = 3x^4 - 5x^2 + 7x with respect to x?",
+    "category": "math_reasoning",
+    "ground_truth": "12x^3 - 10x + 7",
+    "complexity": "medium",
+    "length_chars": 68,
+    "estimated_tokens": 27
+  },
+  {
+    "id": "prompt_30",
+    "prompt": "What is the remainder when 2^20 is divided by 7?",
+    "category": "math_reasoning",
+    "ground_truth": "4",
+    "complexity": "high",
+    "length_chars": 48,
+    "estimated_tokens": 22
+  },
+  {
+    "id": "prompt_47",
+    "prompt": "What is the derivative of f(x) = 3x^4 - 5x^2 + 7x with respect to x? Provide a brief explanation.",
+    "category": "math_reasoning",
+    "ground_truth": "12x^3 - 10x + 7",
+    "complexity": "medium",
+    "length_chars": 97,
+    "estimated_tokens": 34
+  },
+  {
+    "id": "prompt_180",
+    "prompt": "Classify the intent of this user query [Book Flight, Cancel Flight, Flight Status, Baggage Policy]: 'Is flight AA 204 from JFK on time today?'",
+    "category": "classification",
+    "ground_truth": "Flight Status",
+    "complexity": "low",
+    "length_chars": 142,
+    "estimated_tokens": 45
+  },
+  {
+    "id": "prompt_177",
+    "prompt": "Classify whether this email is Spam or Ham: 'Congratulations! You won a $1000 Walmart gift card. Click this link immediately to claim your prize.' Provide a brief explanation.",
+    "category": "classification",
+    "ground_truth": "Spam",
+    "complexity": "low",
+    "length_chars": 175,
+    "estimated_tokens": 53
+  },
+  {
+    "id": "prompt_100",
+    "prompt": "What is the primary function of ribosomes in cellular biology?",
+    "category": "question_answering",
+    "ground_truth": "Protein synthesis",
+    "complexity": "low",
+    "length_chars": 62,
+    "estimated_tokens": 25
+  },
+  {
+    "id": "prompt_99",
+    "prompt": "Write a Dockerfile that builds a Python 3.11 slim image, copies requirements.txt, and starts app.py with uvicorn. Step by step.",
+    "category": "coding",
+    "ground_truth": "FROM python:3.11-slim ...",
+    "complexity": "medium",
+    "length_chars": 127,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_73",
+    "prompt": "Write a function `merge_intervals(intervals)` that merges overlapping interval pairs. Be thorough and precise.",
+    "category": "coding",
+    "ground_truth": "def merge_intervals(intervals): ...",
+    "complexity": "high",
+    "length_chars": 110,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_42",
+    "prompt": "Calculate the probability of rolling a sum of 7 with two fair six-sided dice. Provide a brief explanation.",
+    "category": "math_reasoning",
+    "ground_truth": "1/6",
+    "complexity": "medium",
+    "length_chars": 106,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_153",
+    "prompt": "Summarize the core trade-off described in the CAP theorem for distributed data stores. Be thorough and precise.",
+    "category": "summarization",
+    "ground_truth": "In a network partition, a system can guarantee either Consistency or Availability, but not both.",
+    "complexity": "medium",
+    "length_chars": 111,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_98",
+    "prompt": "Write a Dockerfile that builds a Python 3.11 slim image, copies requirements.txt, and starts app.py with uvicorn. Be thorough and precise.",
+    "category": "coding",
+    "ground_truth": "FROM python:3.11-slim ...",
+    "complexity": "medium",
+    "length_chars": 138,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_123",
+    "prompt": "What is Amdahl's Law in parallel computing, and what limitation does it describe? Be thorough and precise.",
+    "category": "question_answering",
+    "ground_truth": "Theoretical speedup is limited by the serial fraction of the task",
+    "complexity": "high",
+    "length_chars": 106,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_161",
+    "prompt": "Provide a concise abstract summarizing how Transformer self-attention mechanisms replace recurrence in natural language processing. Please answer concisely.",
+    "category": "summarization",
+    "ground_truth": "Self-attention computes pairwise token dependencies simultaneously, enabling massive parallel training without recurrence.",
+    "complexity": "high",
+    "length_chars": 156,
+    "estimated_tokens": 49
+  },
+  {
+    "id": "prompt_140",
+    "prompt": "Summarize the following passage into one sentence: The immune system is a complex network of biological processes that protects an organism from diseases. It detects and destroys pathogens including viruses, parasitic worms, and bacteria, while distinguishing them from the organism's own healthy tissue.",
+    "category": "summarization",
+    "ground_truth": "The immune system protects organisms from diverse pathogens by distinguishing them from healthy cells.",
+    "complexity": "low",
+    "length_chars": 304,
+    "estimated_tokens": 86
+  },
+  {
+    "id": "prompt_175",
+    "prompt": "Classify whether this email is Spam or Ham: 'Congratulations! You won a $1000 Walmart gift card. Click this link immediately to claim your prize.'",
+    "category": "classification",
+    "ground_truth": "Spam",
+    "complexity": "low",
+    "length_chars": 146,
+    "estimated_tokens": 46
+  },
+  {
+    "id": "prompt_29",
+    "prompt": "If 5 machines can produce 50 widgets in 5 hours, how many widgets can 10 machines produce in 10 hours? Step by step.",
+    "category": "math_reasoning",
+    "ground_truth": "200",
+    "complexity": "high",
+    "length_chars": 116,
+    "estimated_tokens": 39
+  },
+  {
+    "id": "prompt_119",
+    "prompt": "Explain the difference between TCP and UDP protocols in computer networking. Step by step.",
+    "category": "question_answering",
+    "ground_truth": "TCP is connection-oriented, reliable; UDP is connectionless, lower latency",
+    "complexity": "medium",
+    "length_chars": 90,
+    "estimated_tokens": 32
+  },
+  {
+    "id": "prompt_149",
+    "prompt": "Provide a 3-bullet point executive summary of the benefits of microservices architecture over monolithic systems. Step by step.",
+    "category": "summarization",
+    "ground_truth": "- Independent deployment and scaling\n- Fault isolation\n- Technology flexibility",
+    "complexity": "medium",
+    "length_chars": 127,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_104",
+    "prompt": "What is the primary function of ribosomes in cellular biology? Step by step.",
+    "category": "question_answering",
+    "ground_truth": "Protein synthesis",
+    "complexity": "low",
+    "length_chars": 76,
+    "estimated_tokens": 29
+  },
+  {
+    "id": "prompt_165",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'The battery lasted only two hours and customer support was completely unhelpful.'",
+    "category": "classification",
+    "ground_truth": "Negative",
+    "complexity": "low",
+    "length_chars": 155,
+    "estimated_tokens": 48
+  },
+  {
+    "id": "prompt_127",
+    "prompt": "What was the Bretton Woods Agreement of 1944 and what international institutions did it establish? Provide a brief explanation.",
+    "category": "question_answering",
+    "ground_truth": "IMF and World Bank, pegged currencies to USD backed by gold",
+    "complexity": "high",
+    "length_chars": 127,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_52",
+    "prompt": "Write a Python function `is_palindrome(s)` that returns True if a string is identical forwards and backwards. Provide a brief explanation.",
+    "category": "coding",
+    "ground_truth": "def is_palindrome(s): return s == s[::-1]",
+    "complexity": "low",
+    "length_chars": 138,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_125",
+    "prompt": "What was the Bretton Woods Agreement of 1944 and what international institutions did it establish?",
+    "category": "question_answering",
+    "ground_truth": "IMF and World Bank, pegged currencies to USD backed by gold",
+    "complexity": "high",
+    "length_chars": 98,
+    "estimated_tokens": 34
+  },
+  {
+    "id": "prompt_170",
+    "prompt": "Classify the following text into one of [Sports, Business, Politics, Technology]: 'Federal Reserve officials signaled an intention to lower interest rates next quarter.'",
+    "category": "classification",
+    "ground_truth": "Business",
+    "complexity": "low",
+    "length_chars": 169,
+    "estimated_tokens": 52
+  },
+  {
+    "id": "prompt_194",
+    "prompt": "Classify the software bug severity [P0 Blocker, P1 Critical, P2 Major, P3 Minor]: 'Typo found in the footer copyright year on the terms page.' Step by step.",
+    "category": "classification",
+    "ground_truth": "P3 Minor",
+    "complexity": "low",
+    "length_chars": 156,
+    "estimated_tokens": 49
+  },
+  {
+    "id": "prompt_21",
+    "prompt": "A cylindrical tank has radius 3m and height 5m. What is its volume in terms of pi? (V = pi * r^2 * h) Please answer concisely.",
+    "category": "math_reasoning",
+    "ground_truth": "45pi",
+    "complexity": "medium",
+    "length_chars": 126,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_218",
+    "prompt": "Draft a professional email requesting feedback from a mentor on a recent machine learning portfolio project. Be thorough and precise.",
+    "category": "general",
+    "ground_truth": "Subject: Seeking your feedback on ML portfolio project...",
+    "complexity": "low",
+    "length_chars": 133,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_85",
+    "prompt": "Write a Python function `count_vowels(text)` that returns the total count of vowels (a, e, i, o, u) in a string.",
+    "category": "coding",
+    "ground_truth": "def count_vowels(text): return sum(1 for c in text.lower() if c in 'aeiou')",
+    "complexity": "low",
+    "length_chars": 112,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_4",
+    "prompt": "A bakery makes 48 cupcakes in the morning and 36 in the afternoon. If they sell 70 cupcakes, how many remain? Step by step.",
+    "category": "math_reasoning",
+    "ground_truth": "14",
+    "complexity": "low",
+    "length_chars": 123,
+    "estimated_tokens": 40
+  },
+  {
+    "id": "prompt_44",
+    "prompt": "Calculate the probability of rolling a sum of 7 with two fair six-sided dice. Step by step.",
+    "category": "math_reasoning",
+    "ground_truth": "1/6",
+    "complexity": "medium",
+    "length_chars": 91,
+    "estimated_tokens": 32
+  },
+  {
+    "id": "prompt_217",
+    "prompt": "Draft a professional email requesting feedback from a mentor on a recent machine learning portfolio project. Provide a brief explanation.",
+    "category": "general",
+    "ground_truth": "Subject: Seeking your feedback on ML portfolio project...",
+    "complexity": "low",
+    "length_chars": 137,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_5",
+    "prompt": "Solve for x: 3x + 15 = 45. What is the value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "10",
+    "complexity": "low",
+    "length_chars": 50,
+    "estimated_tokens": 22
+  },
+  {
+    "id": "prompt_36",
+    "prompt": "In how many distinct ways can 5 books be arranged on a shelf? Please answer concisely.",
+    "category": "math_reasoning",
+    "ground_truth": "120",
+    "complexity": "low",
+    "length_chars": 86,
+    "estimated_tokens": 31
+  },
+  {
+    "id": "prompt_198",
+    "prompt": "Explain the concept of quantum superposition using a simple everyday analogy. Be thorough and precise.",
+    "category": "general",
+    "ground_truth": "Coin spinning on a table before it lands",
+    "complexity": "medium",
+    "length_chars": 102,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_3",
+    "prompt": "A bakery makes 48 cupcakes in the morning and 36 in the afternoon. If they sell 70 cupcakes, how many remain? Be thorough and precise.",
+    "category": "math_reasoning",
+    "ground_truth": "14",
+    "complexity": "low",
+    "length_chars": 134,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_15",
+    "prompt": "A store offers a 20% discount on a $150 jacket, followed by an additional 10% coupon on the discounted price. What is the final price?",
+    "category": "math_reasoning",
+    "ground_truth": "$108",
+    "complexity": "medium",
+    "length_chars": 134,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_60",
+    "prompt": "Implement binary search in Python: `def binary_search(arr, target) -> int` returning the index or -1.",
+    "category": "coding",
+    "ground_truth": "def binary_search(arr, target): ...",
+    "complexity": "medium",
+    "length_chars": 101,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_81",
+    "prompt": "Write a SQL query to find employees whose salary is greater than their department average. Please answer concisely.",
+    "category": "coding",
+    "ground_truth": "SELECT * FROM employees e WHERE salary > (SELECT AVG(salary)...)",
+    "complexity": "medium",
+    "length_chars": 115,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_207",
+    "prompt": "Explain what a database deadlock is and describe two strategies to prevent it. Provide a brief explanation.",
+    "category": "general",
+    "ground_truth": "Two transactions waiting for locks held by each other. Prevention: strict lock ordering, lock timeouts.",
+    "complexity": "medium",
+    "length_chars": 107,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_77",
+    "prompt": "Write a Python class `LRUCache` with capacity, `get(key)` and `put(key, value)` with O(1) complexity. Provide a brief explanation.",
+    "category": "coding",
+    "ground_truth": "class LRUCache: ...",
+    "complexity": "high",
+    "length_chars": 130,
+    "estimated_tokens": 42
+  },
+  {
+    "id": "prompt_109",
+    "prompt": "Which planet in our solar system has the highest surface temperature, and why? Step by step.",
+    "category": "question_answering",
+    "ground_truth": "Venus, due to thick CO2 atmosphere and greenhouse effect",
+    "complexity": "medium",
+    "length_chars": 92,
+    "estimated_tokens": 33
+  },
+  {
+    "id": "prompt_197",
+    "prompt": "Explain the concept of quantum superposition using a simple everyday analogy. Provide a brief explanation.",
+    "category": "general",
+    "ground_truth": "Coin spinning on a table before it lands",
+    "complexity": "medium",
+    "length_chars": 106,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_135",
+    "prompt": "Explain how public-key cryptography (such as RSA) enables secure communication without sharing a secret key in advance.",
+    "category": "question_answering",
+    "ground_truth": "Asymmetric key pairs: public key encrypts, private key decrypts",
+    "complexity": "medium",
+    "length_chars": 119,
+    "estimated_tokens": 39
+  },
+  {
+    "id": "prompt_146",
+    "prompt": "Provide a 3-bullet point executive summary of the benefits of microservices architecture over monolithic systems. Please answer concisely.",
+    "category": "summarization",
+    "ground_truth": "- Independent deployment and scaling\n- Fault isolation\n- Technology flexibility",
+    "complexity": "medium",
+    "length_chars": 138,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_66",
+    "prompt": "Write a Python generator `fibonacci(n)` that yields the first n Fibonacci numbers. Please answer concisely.",
+    "category": "coding",
+    "ground_truth": "def fibonacci(n): ...",
+    "complexity": "medium",
+    "length_chars": 107,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_84",
+    "prompt": "Write a SQL query to find employees whose salary is greater than their department average. Step by step.",
+    "category": "coding",
+    "ground_truth": "SELECT * FROM employees e WHERE salary > (SELECT AVG(salary)...)",
+    "complexity": "medium",
+    "length_chars": 104,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_101",
+    "prompt": "What is the primary function of ribosomes in cellular biology? Please answer concisely.",
+    "category": "question_answering",
+    "ground_truth": "Protein synthesis",
+    "complexity": "low",
+    "length_chars": 87,
+    "estimated_tokens": 31
+  },
+  {
+    "id": "prompt_10",
+    "prompt": "If a train travels at 60 mph for 2.5 hours and then 80 mph for 1.5 hours, what is the total distance traveled?",
+    "category": "math_reasoning",
+    "ground_truth": "270 miles",
+    "complexity": "medium",
+    "length_chars": 110,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_138",
+    "prompt": "Explain how public-key cryptography (such as RSA) enables secure communication without sharing a secret key in advance. Be thorough and precise.",
+    "category": "question_answering",
+    "ground_truth": "Asymmetric key pairs: public key encrypts, private key decrypts",
+    "complexity": "medium",
+    "length_chars": 144,
+    "estimated_tokens": 46
+  },
+  {
+    "id": "prompt_196",
+    "prompt": "Explain the concept of quantum superposition using a simple everyday analogy. Please answer concisely.",
+    "category": "general",
+    "ground_truth": "Coin spinning on a table before it lands",
+    "complexity": "medium",
+    "length_chars": 102,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_9",
+    "prompt": "Solve for x: 3x + 15 = 45. What is the value of x? Step by step.",
+    "category": "math_reasoning",
+    "ground_truth": "10",
+    "complexity": "low",
+    "length_chars": 64,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_12",
+    "prompt": "If a train travels at 60 mph for 2.5 hours and then 80 mph for 1.5 hours, what is the total distance traveled? Provide a brief explanation.",
+    "category": "math_reasoning",
+    "ground_truth": "270 miles",
+    "complexity": "medium",
+    "length_chars": 139,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_38",
+    "prompt": "In how many distinct ways can 5 books be arranged on a shelf? Be thorough and precise.",
+    "category": "math_reasoning",
+    "ground_truth": "120",
+    "complexity": "low",
+    "length_chars": 86,
+    "estimated_tokens": 31
+  },
+  {
+    "id": "prompt_79",
+    "prompt": "Write a Python class `LRUCache` with capacity, `get(key)` and `put(key, value)` with O(1) complexity. Step by step.",
+    "category": "coding",
+    "ground_truth": "class LRUCache: ...",
+    "complexity": "high",
+    "length_chars": 115,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_61",
+    "prompt": "Implement binary search in Python: `def binary_search(arr, target) -> int` returning the index or -1. Please answer concisely.",
+    "category": "coding",
+    "ground_truth": "def binary_search(arr, target): ...",
+    "complexity": "medium",
+    "length_chars": 126,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_145",
+    "prompt": "Provide a 3-bullet point executive summary of the benefits of microservices architecture over monolithic systems.",
+    "category": "summarization",
+    "ground_truth": "- Independent deployment and scaling\n- Fault isolation\n- Technology flexibility",
+    "complexity": "medium",
+    "length_chars": 113,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_121",
+    "prompt": "What is Amdahl's Law in parallel computing, and what limitation does it describe? Please answer concisely.",
+    "category": "question_answering",
+    "ground_truth": "Theoretical speedup is limited by the serial fraction of the task",
+    "complexity": "high",
+    "length_chars": 106,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_124",
+    "prompt": "What is Amdahl's Law in parallel computing, and what limitation does it describe? Step by step.",
+    "category": "question_answering",
+    "ground_truth": "Theoretical speedup is limited by the serial fraction of the task",
+    "complexity": "high",
+    "length_chars": 95,
+    "estimated_tokens": 33
+  },
+  {
+    "id": "prompt_78",
+    "prompt": "Write a Python class `LRUCache` with capacity, `get(key)` and `put(key, value)` with O(1) complexity. Be thorough and precise.",
+    "category": "coding",
+    "ground_truth": "class LRUCache: ...",
+    "complexity": "high",
+    "length_chars": 126,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_13",
+    "prompt": "If a train travels at 60 mph for 2.5 hours and then 80 mph for 1.5 hours, what is the total distance traveled? Be thorough and precise.",
+    "category": "math_reasoning",
+    "ground_truth": "270 miles",
+    "complexity": "medium",
+    "length_chars": 135,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_211",
+    "prompt": "Describe the architectural trade-offs between row-oriented and columnar database storage. Please answer concisely.",
+    "category": "general",
+    "ground_truth": "Row stores excel at OLTP single-record writes; columnar stores excel at OLAP analytical scans and aggregations.",
+    "complexity": "high",
+    "length_chars": 114,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_64",
+    "prompt": "Implement binary search in Python: `def binary_search(arr, target) -> int` returning the index or -1. Step by step.",
+    "category": "coding",
+    "ground_truth": "def binary_search(arr, target): ...",
+    "complexity": "medium",
+    "length_chars": 115,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_105",
+    "prompt": "Which planet in our solar system has the highest surface temperature, and why?",
+    "category": "question_answering",
+    "ground_truth": "Venus, due to thick CO2 atmosphere and greenhouse effect",
+    "complexity": "medium",
+    "length_chars": 78,
+    "estimated_tokens": 29
+  },
+  {
+    "id": "prompt_0",
+    "prompt": "A bakery makes 48 cupcakes in the morning and 36 in the afternoon. If they sell 70 cupcakes, how many remain?",
+    "category": "math_reasoning",
+    "ground_truth": "14",
+    "complexity": "low",
+    "length_chars": 109,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_115",
+    "prompt": "Explain the difference between TCP and UDP protocols in computer networking.",
+    "category": "question_answering",
+    "ground_truth": "TCP is connection-oriented, reliable; UDP is connectionless, lower latency",
+    "complexity": "medium",
+    "length_chars": 76,
+    "estimated_tokens": 29
+  },
+  {
+    "id": "prompt_89",
+    "prompt": "Write a Python function `count_vowels(text)` that returns the total count of vowels (a, e, i, o, u) in a string. Step by step.",
+    "category": "coding",
+    "ground_truth": "def count_vowels(text): return sum(1 for c in text.lower() if c in 'aeiou')",
+    "complexity": "low",
+    "length_chars": 126,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_182",
+    "prompt": "Classify the intent of this user query [Book Flight, Cancel Flight, Flight Status, Baggage Policy]: 'Is flight AA 204 from JFK on time today?' Provide a brief explanation.",
+    "category": "classification",
+    "ground_truth": "Flight Status",
+    "complexity": "low",
+    "length_chars": 171,
+    "estimated_tokens": 52
+  },
+  {
+    "id": "prompt_37",
+    "prompt": "In how many distinct ways can 5 books be arranged on a shelf? Provide a brief explanation.",
+    "category": "math_reasoning",
+    "ground_truth": "120",
+    "complexity": "low",
+    "length_chars": 90,
+    "estimated_tokens": 32
+  },
+  {
+    "id": "prompt_192",
+    "prompt": "Classify the software bug severity [P0 Blocker, P1 Critical, P2 Major, P3 Minor]: 'Typo found in the footer copyright year on the terms page.' Provide a brief explanation.",
+    "category": "classification",
+    "ground_truth": "P3 Minor",
+    "complexity": "low",
+    "length_chars": 171,
+    "estimated_tokens": 52
+  },
+  {
+    "id": "prompt_142",
+    "prompt": "Summarize the following passage into one sentence: The immune system is a complex network of biological processes that protects an organism from diseases. It detects and destroys pathogens including viruses, parasitic worms, and bacteria, while distinguishing them from the organism's own healthy tissue. Provide a brief explanation.",
+    "category": "summarization",
+    "ground_truth": "The immune system protects organisms from diverse pathogens by distinguishing them from healthy cells.",
+    "complexity": "low",
+    "length_chars": 333,
+    "estimated_tokens": 93
+  },
+  {
+    "id": "prompt_34",
+    "prompt": "What is the remainder when 2^20 is divided by 7? Step by step.",
+    "category": "math_reasoning",
+    "ground_truth": "4",
+    "complexity": "high",
+    "length_chars": 62,
+    "estimated_tokens": 25
+  },
+  {
+    "id": "prompt_106",
+    "prompt": "Which planet in our solar system has the highest surface temperature, and why? Please answer concisely.",
+    "category": "question_answering",
+    "ground_truth": "Venus, due to thick CO2 atmosphere and greenhouse effect",
+    "complexity": "medium",
+    "length_chars": 103,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_162",
+    "prompt": "Provide a concise abstract summarizing how Transformer self-attention mechanisms replace recurrence in natural language processing. Provide a brief explanation.",
+    "category": "summarization",
+    "ground_truth": "Self-attention computes pairwise token dependencies simultaneously, enabling massive parallel training without recurrence.",
+    "complexity": "high",
+    "length_chars": 160,
+    "estimated_tokens": 50
+  },
+  {
+    "id": "prompt_213",
+    "prompt": "Describe the architectural trade-offs between row-oriented and columnar database storage. Be thorough and precise.",
+    "category": "general",
+    "ground_truth": "Row stores excel at OLTP single-record writes; columnar stores excel at OLAP analytical scans and aggregations.",
+    "complexity": "high",
+    "length_chars": 114,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_220",
+    "prompt": "Explain the difference between L1 and L2 regularization in machine learning and how they affect feature sparsity.",
+    "category": "general",
+    "ground_truth": "L1 (Lasso) induces sparsity by driving coefficients to zero; L2 (Ridge) shrinks coefficients smoothly.",
+    "complexity": "medium",
+    "length_chars": 113,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_32",
+    "prompt": "What is the remainder when 2^20 is divided by 7? Provide a brief explanation.",
+    "category": "math_reasoning",
+    "ground_truth": "4",
+    "complexity": "high",
+    "length_chars": 77,
+    "estimated_tokens": 29
+  },
+  {
+    "id": "prompt_214",
+    "prompt": "Describe the architectural trade-offs between row-oriented and columnar database storage. Step by step.",
+    "category": "general",
+    "ground_truth": "Row stores excel at OLTP single-record writes; columnar stores excel at OLAP analytical scans and aggregations.",
+    "complexity": "high",
+    "length_chars": 103,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_174",
+    "prompt": "Classify the following text into one of [Sports, Business, Politics, Technology]: 'Federal Reserve officials signaled an intention to lower interest rates next quarter.' Step by step.",
+    "category": "classification",
+    "ground_truth": "Business",
+    "complexity": "low",
+    "length_chars": 183,
+    "estimated_tokens": 55
+  },
+  {
+    "id": "prompt_181",
+    "prompt": "Classify the intent of this user query [Book Flight, Cancel Flight, Flight Status, Baggage Policy]: 'Is flight AA 204 from JFK on time today?' Please answer concisely.",
+    "category": "classification",
+    "ground_truth": "Flight Status",
+    "complexity": "low",
+    "length_chars": 167,
+    "estimated_tokens": 51
+  },
+  {
+    "id": "prompt_48",
+    "prompt": "What is the derivative of f(x) = 3x^4 - 5x^2 + 7x with respect to x? Be thorough and precise.",
+    "category": "math_reasoning",
+    "ground_truth": "12x^3 - 10x + 7",
+    "complexity": "medium",
+    "length_chars": 93,
+    "estimated_tokens": 33
+  },
+  {
+    "id": "prompt_164",
+    "prompt": "Provide a concise abstract summarizing how Transformer self-attention mechanisms replace recurrence in natural language processing. Step by step.",
+    "category": "summarization",
+    "ground_truth": "Self-attention computes pairwise token dependencies simultaneously, enabling massive parallel training without recurrence.",
+    "complexity": "high",
+    "length_chars": 145,
+    "estimated_tokens": 46
+  },
+  {
+    "id": "prompt_131",
+    "prompt": "What is the capital city of Australia? Please answer concisely.",
+    "category": "question_answering",
+    "ground_truth": "Canberra",
+    "complexity": "low",
+    "length_chars": 63,
+    "estimated_tokens": 25
+  },
+  {
+    "id": "prompt_76",
+    "prompt": "Write a Python class `LRUCache` with capacity, `get(key)` and `put(key, value)` with O(1) complexity. Please answer concisely.",
+    "category": "coding",
+    "ground_truth": "class LRUCache: ...",
+    "complexity": "high",
+    "length_chars": 126,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_203",
+    "prompt": "Give 3 tips for effective time management when balancing engineering coursework and personal projects. Be thorough and precise.",
+    "category": "general",
+    "ground_truth": "Time blocking, priority matrix, deep work sprints",
+    "complexity": "low",
+    "length_chars": 127,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_185",
+    "prompt": "Classify the logical fallacy present in: 'My grandfather smoked a pack a day and lived to 95, so smoking cannot be harmful.'",
+    "category": "classification",
+    "ground_truth": "Anecdotal fallacy / Hasty generalization",
+    "complexity": "medium",
+    "length_chars": 124,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_155",
+    "prompt": "Condense this meeting transcript into two key action items: John agreed to deploy the v1.2 release by Friday at 5 PM after passing smoke tests. Sarah will finalize the API documentation and share it with customer success by Thursday noon.",
+    "category": "summarization",
+    "ground_truth": "1. John to deploy v1.2 Friday 5PM after tests. 2. Sarah to complete and share API docs Thursday noon.",
+    "complexity": "low",
+    "length_chars": 238,
+    "estimated_tokens": 69
+  },
+  {
+    "id": "prompt_130",
+    "prompt": "What is the capital city of Australia?",
+    "category": "question_answering",
+    "ground_truth": "Canberra",
+    "complexity": "low",
+    "length_chars": 38,
+    "estimated_tokens": 19
+  },
+  {
+    "id": "prompt_19",
+    "prompt": "A store offers a 20% discount on a $150 jacket, followed by an additional 10% coupon on the discounted price. What is the final price? Step by step.",
+    "category": "math_reasoning",
+    "ground_truth": "$108",
+    "complexity": "medium",
+    "length_chars": 148,
+    "estimated_tokens": 47
+  },
+  {
+    "id": "prompt_133",
+    "prompt": "What is the capital city of Australia? Be thorough and precise.",
+    "category": "question_answering",
+    "ground_truth": "Canberra",
+    "complexity": "low",
+    "length_chars": 63,
+    "estimated_tokens": 25
+  },
+  {
+    "id": "prompt_201",
+    "prompt": "Give 3 tips for effective time management when balancing engineering coursework and personal projects. Please answer concisely.",
+    "category": "general",
+    "ground_truth": "Time blocking, priority matrix, deep work sprints",
+    "complexity": "low",
+    "length_chars": 127,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_224",
+    "prompt": "Explain the difference between L1 and L2 regularization in machine learning and how they affect feature sparsity. Step by step.",
+    "category": "general",
+    "ground_truth": "L1 (Lasso) induces sparsity by driving coefficients to zero; L2 (Ridge) shrinks coefficients smoothly.",
+    "complexity": "medium",
+    "length_chars": 127,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_171",
+    "prompt": "Classify the following text into one of [Sports, Business, Politics, Technology]: 'Federal Reserve officials signaled an intention to lower interest rates next quarter.' Please answer concisely.",
+    "category": "classification",
+    "ground_truth": "Business",
+    "complexity": "low",
+    "length_chars": 194,
+    "estimated_tokens": 58
+  },
+  {
+    "id": "prompt_65",
+    "prompt": "Write a Python generator `fibonacci(n)` that yields the first n Fibonacci numbers.",
+    "category": "coding",
+    "ground_truth": "def fibonacci(n): ...",
+    "complexity": "medium",
+    "length_chars": 82,
+    "estimated_tokens": 30
+  },
+  {
+    "id": "prompt_110",
+    "prompt": "Who wrote 'Philosophi\u00e6 Naturalis Principia Mathematica' published in 1687?",
+    "category": "question_answering",
+    "ground_truth": "Isaac Newton",
+    "complexity": "low",
+    "length_chars": 74,
+    "estimated_tokens": 28
+  },
+  {
+    "id": "prompt_223",
+    "prompt": "Explain the difference between L1 and L2 regularization in machine learning and how they affect feature sparsity. Be thorough and precise.",
+    "category": "general",
+    "ground_truth": "L1 (Lasso) induces sparsity by driving coefficients to zero; L2 (Ridge) shrinks coefficients smoothly.",
+    "complexity": "medium",
+    "length_chars": 138,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_46",
+    "prompt": "What is the derivative of f(x) = 3x^4 - 5x^2 + 7x with respect to x? Please answer concisely.",
+    "category": "math_reasoning",
+    "ground_truth": "12x^3 - 10x + 7",
+    "complexity": "medium",
+    "length_chars": 93,
+    "estimated_tokens": 33
+  },
+  {
+    "id": "prompt_51",
+    "prompt": "Write a Python function `is_palindrome(s)` that returns True if a string is identical forwards and backwards. Please answer concisely.",
+    "category": "coding",
+    "ground_truth": "def is_palindrome(s): return s == s[::-1]",
+    "complexity": "low",
+    "length_chars": 134,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_103",
+    "prompt": "What is the primary function of ribosomes in cellular biology? Be thorough and precise.",
+    "category": "question_answering",
+    "ground_truth": "Protein synthesis",
+    "complexity": "low",
+    "length_chars": 87,
+    "estimated_tokens": 31
+  },
+  {
+    "id": "prompt_54",
+    "prompt": "Write a Python function `is_palindrome(s)` that returns True if a string is identical forwards and backwards. Step by step.",
+    "category": "coding",
+    "ground_truth": "def is_palindrome(s): return s == s[::-1]",
+    "complexity": "low",
+    "length_chars": 123,
+    "estimated_tokens": 40
+  },
+  {
+    "id": "prompt_156",
+    "prompt": "Condense this meeting transcript into two key action items: John agreed to deploy the v1.2 release by Friday at 5 PM after passing smoke tests. Sarah will finalize the API documentation and share it with customer success by Thursday noon. Please answer concisely.",
+    "category": "summarization",
+    "ground_truth": "1. John to deploy v1.2 Friday 5PM after tests. 2. Sarah to complete and share API docs Thursday noon.",
+    "complexity": "low",
+    "length_chars": 263,
+    "estimated_tokens": 75
+  },
+  {
+    "id": "prompt_186",
+    "prompt": "Classify the logical fallacy present in: 'My grandfather smoked a pack a day and lived to 95, so smoking cannot be harmful.' Please answer concisely.",
+    "category": "classification",
+    "ground_truth": "Anecdotal fallacy / Hasty generalization",
+    "complexity": "medium",
+    "length_chars": 149,
+    "estimated_tokens": 47
+  },
+  {
+    "id": "prompt_111",
+    "prompt": "Who wrote 'Philosophi\u00e6 Naturalis Principia Mathematica' published in 1687? Please answer concisely.",
+    "category": "question_answering",
+    "ground_truth": "Isaac Newton",
+    "complexity": "low",
+    "length_chars": 99,
+    "estimated_tokens": 34
+  },
+  {
+    "id": "prompt_128",
+    "prompt": "What was the Bretton Woods Agreement of 1944 and what international institutions did it establish? Be thorough and precise.",
+    "category": "question_answering",
+    "ground_truth": "IMF and World Bank, pegged currencies to USD backed by gold",
+    "complexity": "high",
+    "length_chars": 123,
+    "estimated_tokens": 40
+  },
+  {
+    "id": "prompt_210",
+    "prompt": "Describe the architectural trade-offs between row-oriented and columnar database storage.",
+    "category": "general",
+    "ground_truth": "Row stores excel at OLTP single-record writes; columnar stores excel at OLAP analytical scans and aggregations.",
+    "complexity": "high",
+    "length_chars": 89,
+    "estimated_tokens": 32
+  },
+  {
+    "id": "prompt_95",
+    "prompt": "Write a Dockerfile that builds a Python 3.11 slim image, copies requirements.txt, and starts app.py with uvicorn.",
+    "category": "coding",
+    "ground_truth": "FROM python:3.11-slim ...",
+    "complexity": "medium",
+    "length_chars": 113,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_169",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'The battery lasted only two hours and customer support was completely unhelpful.' Step by step.",
+    "category": "classification",
+    "ground_truth": "Negative",
+    "complexity": "low",
+    "length_chars": 169,
+    "estimated_tokens": 52
+  },
+  {
+    "id": "prompt_159",
+    "prompt": "Condense this meeting transcript into two key action items: John agreed to deploy the v1.2 release by Friday at 5 PM after passing smoke tests. Sarah will finalize the API documentation and share it with customer success by Thursday noon. Step by step.",
+    "category": "summarization",
+    "ground_truth": "1. John to deploy v1.2 Friday 5PM after tests. 2. Sarah to complete and share API docs Thursday noon.",
+    "complexity": "low",
+    "length_chars": 252,
+    "estimated_tokens": 73
+  },
+  {
+    "id": "prompt_33",
+    "prompt": "What is the remainder when 2^20 is divided by 7? Be thorough and precise.",
+    "category": "math_reasoning",
+    "ground_truth": "4",
+    "complexity": "high",
+    "length_chars": 73,
+    "estimated_tokens": 28
+  },
+  {
+    "id": "prompt_200",
+    "prompt": "Give 3 tips for effective time management when balancing engineering coursework and personal projects.",
+    "category": "general",
+    "ground_truth": "Time blocking, priority matrix, deep work sprints",
+    "complexity": "low",
+    "length_chars": 102,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_132",
+    "prompt": "What is the capital city of Australia? Provide a brief explanation.",
+    "category": "question_answering",
+    "ground_truth": "Canberra",
+    "complexity": "low",
+    "length_chars": 67,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_82",
+    "prompt": "Write a SQL query to find employees whose salary is greater than their department average. Provide a brief explanation.",
+    "category": "coding",
+    "ground_truth": "SELECT * FROM employees e WHERE salary > (SELECT AVG(salary)...)",
+    "complexity": "medium",
+    "length_chars": 119,
+    "estimated_tokens": 39
+  },
+  {
+    "id": "prompt_113",
+    "prompt": "Who wrote 'Philosophi\u00e6 Naturalis Principia Mathematica' published in 1687? Be thorough and precise.",
+    "category": "question_answering",
+    "ground_truth": "Isaac Newton",
+    "complexity": "low",
+    "length_chars": 99,
+    "estimated_tokens": 34
+  },
+  {
+    "id": "prompt_199",
+    "prompt": "Explain the concept of quantum superposition using a simple everyday analogy. Step by step.",
+    "category": "general",
+    "ground_truth": "Coin spinning on a table before it lands",
+    "complexity": "medium",
+    "length_chars": 91,
+    "estimated_tokens": 32
+  },
+  {
+    "id": "prompt_63",
+    "prompt": "Implement binary search in Python: `def binary_search(arr, target) -> int` returning the index or -1. Be thorough and precise.",
+    "category": "coding",
+    "ground_truth": "def binary_search(arr, target): ...",
+    "complexity": "medium",
+    "length_chars": 126,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_134",
+    "prompt": "What is the capital city of Australia? Step by step.",
+    "category": "question_answering",
+    "ground_truth": "Canberra",
+    "complexity": "low",
+    "length_chars": 52,
+    "estimated_tokens": 23
+  },
+  {
+    "id": "prompt_126",
+    "prompt": "What was the Bretton Woods Agreement of 1944 and what international institutions did it establish? Please answer concisely.",
+    "category": "question_answering",
+    "ground_truth": "IMF and World Bank, pegged currencies to USD backed by gold",
+    "complexity": "high",
+    "length_chars": 123,
+    "estimated_tokens": 40
+  },
+  {
+    "id": "prompt_216",
+    "prompt": "Draft a professional email requesting feedback from a mentor on a recent machine learning portfolio project. Please answer concisely.",
+    "category": "general",
+    "ground_truth": "Subject: Seeking your feedback on ML portfolio project...",
+    "complexity": "low",
+    "length_chars": 133,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_176",
+    "prompt": "Classify whether this email is Spam or Ham: 'Congratulations! You won a $1000 Walmart gift card. Click this link immediately to claim your prize.' Please answer concisely.",
+    "category": "classification",
+    "ground_truth": "Spam",
+    "complexity": "low",
+    "length_chars": 171,
+    "estimated_tokens": 52
+  },
+  {
+    "id": "prompt_112",
+    "prompt": "Who wrote 'Philosophi\u00e6 Naturalis Principia Mathematica' published in 1687? Provide a brief explanation.",
+    "category": "question_answering",
+    "ground_truth": "Isaac Newton",
+    "complexity": "low",
+    "length_chars": 103,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_72",
+    "prompt": "Write a function `merge_intervals(intervals)` that merges overlapping interval pairs. Provide a brief explanation.",
+    "category": "coding",
+    "ground_truth": "def merge_intervals(intervals): ...",
+    "complexity": "high",
+    "length_chars": 114,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_120",
+    "prompt": "What is Amdahl's Law in parallel computing, and what limitation does it describe?",
+    "category": "question_answering",
+    "ground_truth": "Theoretical speedup is limited by the serial fraction of the task",
+    "complexity": "high",
+    "length_chars": 81,
+    "estimated_tokens": 30
+  },
+  {
+    "id": "prompt_191",
+    "prompt": "Classify the software bug severity [P0 Blocker, P1 Critical, P2 Major, P3 Minor]: 'Typo found in the footer copyright year on the terms page.' Please answer concisely.",
+    "category": "classification",
+    "ground_truth": "P3 Minor",
+    "complexity": "low",
+    "length_chars": 167,
+    "estimated_tokens": 51
+  },
+  {
+    "id": "prompt_27",
+    "prompt": "If 5 machines can produce 50 widgets in 5 hours, how many widgets can 10 machines produce in 10 hours? Provide a brief explanation.",
+    "category": "math_reasoning",
+    "ground_truth": "200",
+    "complexity": "high",
+    "length_chars": 131,
+    "estimated_tokens": 42
+  },
+  {
+    "id": "prompt_16",
+    "prompt": "A store offers a 20% discount on a $150 jacket, followed by an additional 10% coupon on the discounted price. What is the final price? Please answer concisely.",
+    "category": "math_reasoning",
+    "ground_truth": "$108",
+    "complexity": "medium",
+    "length_chars": 159,
+    "estimated_tokens": 49
+  },
+  {
+    "id": "prompt_144",
+    "prompt": "Summarize the following passage into one sentence: The immune system is a complex network of biological processes that protects an organism from diseases. It detects and destroys pathogens including viruses, parasitic worms, and bacteria, while distinguishing them from the organism's own healthy tissue. Step by step.",
+    "category": "summarization",
+    "ground_truth": "The immune system protects organisms from diverse pathogens by distinguishing them from healthy cells.",
+    "complexity": "low",
+    "length_chars": 318,
+    "estimated_tokens": 89
+  },
+  {
+    "id": "prompt_102",
+    "prompt": "What is the primary function of ribosomes in cellular biology? Provide a brief explanation.",
+    "category": "question_answering",
+    "ground_truth": "Protein synthesis",
+    "complexity": "low",
+    "length_chars": 91,
+    "estimated_tokens": 32
+  },
+  {
+    "id": "prompt_80",
+    "prompt": "Write a SQL query to find employees whose salary is greater than their department average.",
+    "category": "coding",
+    "ground_truth": "SELECT * FROM employees e WHERE salary > (SELECT AVG(salary)...)",
+    "complexity": "medium",
+    "length_chars": 90,
+    "estimated_tokens": 32
+  },
+  {
+    "id": "prompt_208",
+    "prompt": "Explain what a database deadlock is and describe two strategies to prevent it. Be thorough and precise.",
+    "category": "general",
+    "ground_truth": "Two transactions waiting for locks held by each other. Prevention: strict lock ordering, lock timeouts.",
+    "complexity": "medium",
+    "length_chars": 103,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_157",
+    "prompt": "Condense this meeting transcript into two key action items: John agreed to deploy the v1.2 release by Friday at 5 PM after passing smoke tests. Sarah will finalize the API documentation and share it with customer success by Thursday noon. Provide a brief explanation.",
+    "category": "summarization",
+    "ground_truth": "1. John to deploy v1.2 Friday 5PM after tests. 2. Sarah to complete and share API docs Thursday noon.",
+    "complexity": "low",
+    "length_chars": 267,
+    "estimated_tokens": 76
+  },
+  {
+    "id": "prompt_14",
+    "prompt": "If a train travels at 60 mph for 2.5 hours and then 80 mph for 1.5 hours, what is the total distance traveled? Step by step.",
+    "category": "math_reasoning",
+    "ground_truth": "270 miles",
+    "complexity": "medium",
+    "length_chars": 124,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_83",
+    "prompt": "Write a SQL query to find employees whose salary is greater than their department average. Be thorough and precise.",
+    "category": "coding",
+    "ground_truth": "SELECT * FROM employees e WHERE salary > (SELECT AVG(salary)...)",
+    "complexity": "medium",
+    "length_chars": 115,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_193",
+    "prompt": "Classify the software bug severity [P0 Blocker, P1 Critical, P2 Major, P3 Minor]: 'Typo found in the footer copyright year on the terms page.' Be thorough and precise.",
+    "category": "classification",
+    "ground_truth": "P3 Minor",
+    "complexity": "low",
+    "length_chars": 167,
+    "estimated_tokens": 51
+  },
+  {
+    "id": "prompt_69",
+    "prompt": "Write a Python generator `fibonacci(n)` that yields the first n Fibonacci numbers. Step by step.",
+    "category": "coding",
+    "ground_truth": "def fibonacci(n): ...",
+    "complexity": "medium",
+    "length_chars": 96,
+    "estimated_tokens": 34
+  },
+  {
+    "id": "prompt_152",
+    "prompt": "Summarize the core trade-off described in the CAP theorem for distributed data stores. Provide a brief explanation.",
+    "category": "summarization",
+    "ground_truth": "In a network partition, a system can guarantee either Consistency or Availability, but not both.",
+    "complexity": "medium",
+    "length_chars": 115,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_118",
+    "prompt": "Explain the difference between TCP and UDP protocols in computer networking. Be thorough and precise.",
+    "category": "question_answering",
+    "ground_truth": "TCP is connection-oriented, reliable; UDP is connectionless, lower latency",
+    "complexity": "medium",
+    "length_chars": 101,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_148",
+    "prompt": "Provide a 3-bullet point executive summary of the benefits of microservices architecture over monolithic systems. Be thorough and precise.",
+    "category": "summarization",
+    "ground_truth": "- Independent deployment and scaling\n- Fault isolation\n- Technology flexibility",
+    "complexity": "medium",
+    "length_chars": 138,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_219",
+    "prompt": "Draft a professional email requesting feedback from a mentor on a recent machine learning portfolio project. Step by step.",
+    "category": "general",
+    "ground_truth": "Subject: Seeking your feedback on ML portfolio project...",
+    "complexity": "low",
+    "length_chars": 122,
+    "estimated_tokens": 40
+  },
+  {
+    "id": "prompt_136",
+    "prompt": "Explain how public-key cryptography (such as RSA) enables secure communication without sharing a secret key in advance. Please answer concisely.",
+    "category": "question_answering",
+    "ground_truth": "Asymmetric key pairs: public key encrypts, private key decrypts",
+    "complexity": "medium",
+    "length_chars": 144,
+    "estimated_tokens": 46
+  },
+  {
+    "id": "prompt_43",
+    "prompt": "Calculate the probability of rolling a sum of 7 with two fair six-sided dice. Be thorough and precise.",
+    "category": "math_reasoning",
+    "ground_truth": "1/6",
+    "complexity": "medium",
+    "length_chars": 102,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_18",
+    "prompt": "A store offers a 20% discount on a $150 jacket, followed by an additional 10% coupon on the discounted price. What is the final price? Be thorough and precise.",
+    "category": "math_reasoning",
+    "ground_truth": "$108",
+    "complexity": "medium",
+    "length_chars": 159,
+    "estimated_tokens": 49
+  },
+  {
+    "id": "prompt_68",
+    "prompt": "Write a Python generator `fibonacci(n)` that yields the first n Fibonacci numbers. Be thorough and precise.",
+    "category": "coding",
+    "ground_truth": "def fibonacci(n): ...",
+    "complexity": "medium",
+    "length_chars": 107,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_53",
+    "prompt": "Write a Python function `is_palindrome(s)` that returns True if a string is identical forwards and backwards. Be thorough and precise.",
+    "category": "coding",
+    "ground_truth": "def is_palindrome(s): return s == s[::-1]",
+    "complexity": "low",
+    "length_chars": 134,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_90",
+    "prompt": "Implement an algorithm in Python to detect if a directed graph contains a cycle.",
+    "category": "coding",
+    "ground_truth": "def has_cycle(graph): ...",
+    "complexity": "high",
+    "length_chars": 80,
+    "estimated_tokens": 30
+  },
+  {
+    "id": "prompt_94",
+    "prompt": "Implement an algorithm in Python to detect if a directed graph contains a cycle. Step by step.",
+    "category": "coding",
+    "ground_truth": "def has_cycle(graph): ...",
+    "complexity": "high",
+    "length_chars": 94,
+    "estimated_tokens": 33
+  },
+  {
+    "id": "prompt_41",
+    "prompt": "Calculate the probability of rolling a sum of 7 with two fair six-sided dice. Please answer concisely.",
+    "category": "math_reasoning",
+    "ground_truth": "1/6",
+    "complexity": "medium",
+    "length_chars": 102,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_93",
+    "prompt": "Implement an algorithm in Python to detect if a directed graph contains a cycle. Be thorough and precise.",
+    "category": "coding",
+    "ground_truth": "def has_cycle(graph): ...",
+    "complexity": "high",
+    "length_chars": 105,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_116",
+    "prompt": "Explain the difference between TCP and UDP protocols in computer networking. Please answer concisely.",
+    "category": "question_answering",
+    "ground_truth": "TCP is connection-oriented, reliable; UDP is connectionless, lower latency",
+    "complexity": "medium",
+    "length_chars": 101,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_184",
+    "prompt": "Classify the intent of this user query [Book Flight, Cancel Flight, Flight Status, Baggage Policy]: 'Is flight AA 204 from JFK on time today?' Step by step.",
+    "category": "classification",
+    "ground_truth": "Flight Status",
+    "complexity": "low",
+    "length_chars": 156,
+    "estimated_tokens": 49
+  },
+  {
+    "id": "prompt_187",
+    "prompt": "Classify the logical fallacy present in: 'My grandfather smoked a pack a day and lived to 95, so smoking cannot be harmful.' Provide a brief explanation.",
+    "category": "classification",
+    "ground_truth": "Anecdotal fallacy / Hasty generalization",
+    "complexity": "medium",
+    "length_chars": 153,
+    "estimated_tokens": 48
+  },
+  {
+    "id": "prompt_25",
+    "prompt": "If 5 machines can produce 50 widgets in 5 hours, how many widgets can 10 machines produce in 10 hours?",
+    "category": "math_reasoning",
+    "ground_truth": "200",
+    "complexity": "high",
+    "length_chars": 102,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_204",
+    "prompt": "Give 3 tips for effective time management when balancing engineering coursework and personal projects. Step by step.",
+    "category": "general",
+    "ground_truth": "Time blocking, priority matrix, deep work sprints",
+    "complexity": "low",
+    "length_chars": 116,
+    "estimated_tokens": 39
+  },
+  {
+    "id": "prompt_167",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'The battery lasted only two hours and customer support was completely unhelpful.' Provide a brief explanation.",
+    "category": "classification",
+    "ground_truth": "Negative",
+    "complexity": "low",
+    "length_chars": 184,
+    "estimated_tokens": 56
+  },
+  {
+    "id": "prompt_74",
+    "prompt": "Write a function `merge_intervals(intervals)` that merges overlapping interval pairs. Step by step.",
+    "category": "coding",
+    "ground_truth": "def merge_intervals(intervals): ...",
+    "complexity": "high",
+    "length_chars": 99,
+    "estimated_tokens": 34
+  }
+]

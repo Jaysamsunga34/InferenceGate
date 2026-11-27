@@ -1,0 +1,9 @@
+[
+  "model_params_b",
+  "model_quant_bits",
+  "model_is_local",
+  "is_resident",
+  "input_tokens",
+  "output_tokens",
+  "queue_depth"
+]

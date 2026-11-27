@@ -1,0 +1,8 @@
+strategy,mean_quality,total_cost_usd,mean_cost_usd,p50_latency_ms,p95_latency_ms,p99_latency_ms,mean_latency_ms,constraint_violations,violation_rate,model_pct_qwen-0.5b-4bit,model_pct_qwen-0.5b-8bit,model_pct_qwen-1.5b-4bit,model_pct_mock-haiku,model_pct_mock-gpt4o
+always_strongest,0.94,0.28,0.008,409.46,489.29,499.17,414.03,35,1.0,0.0,0.0,0.0,0.0,1.0
+always_cheapest,0.62,0.0,0.0,93.61,107.47,110.05,93.36,0,0.0,1.0,0.0,0.0,0.0,0.0
+round_robin,0.772,0.0658,0.00188,200.17,410.43,432.78,212.54,7,0.2,0.2,0.2,0.2,0.2,0.2
+rule_based,0.6977,0.0,0.0,121.29,264.76,277.5,161.55,0,0.0,0.543,0.0,0.457,0.0,0.0
+learned_quality,0.82,0.056,0.0016,248.66,436.32,449.54,278.95,7,0.2,0.0,0.0,0.8,0.0,0.2
+adaptive,0.7246,0.0056,0.00016,170.8,262.89,266.83,173.55,0,0.0,0.171,0.371,0.343,0.114,0.0
+offline_oracle,0.7471,0.056,0.0016,221.74,450.21,457.33,212.62,7,0.2,0.429,0.0,0.371,0.0,0.2

@@ -1,0 +1,317 @@
+[
+  {
+    "id": "prompt_71",
+    "prompt": "Write a function `merge_intervals(intervals)` that merges overlapping interval pairs. Please answer concisely.",
+    "category": "coding",
+    "ground_truth": "def merge_intervals(intervals): ...",
+    "complexity": "high",
+    "length_chars": 110,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_150",
+    "prompt": "Summarize the core trade-off described in the CAP theorem for distributed data stores.",
+    "category": "summarization",
+    "ground_truth": "In a network partition, a system can guarantee either Consistency or Availability, but not both.",
+    "complexity": "medium",
+    "length_chars": 86,
+    "estimated_tokens": 31
+  },
+  {
+    "id": "prompt_114",
+    "prompt": "Who wrote 'Philosophi\u00e6 Naturalis Principia Mathematica' published in 1687? Step by step.",
+    "category": "question_answering",
+    "ground_truth": "Isaac Newton",
+    "complexity": "low",
+    "length_chars": 88,
+    "estimated_tokens": 32
+  },
+  {
+    "id": "prompt_56",
+    "prompt": "Write a Python function `reverse_list(lst)` that reverses a list in-place. Please answer concisely.",
+    "category": "coding",
+    "ground_truth": "def reverse_list(lst): lst.reverse()",
+    "complexity": "low",
+    "length_chars": 99,
+    "estimated_tokens": 34
+  },
+  {
+    "id": "prompt_107",
+    "prompt": "Which planet in our solar system has the highest surface temperature, and why? Provide a brief explanation.",
+    "category": "question_answering",
+    "ground_truth": "Venus, due to thick CO2 atmosphere and greenhouse effect",
+    "complexity": "medium",
+    "length_chars": 107,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_212",
+    "prompt": "Describe the architectural trade-offs between row-oriented and columnar database storage. Provide a brief explanation.",
+    "category": "general",
+    "ground_truth": "Row stores excel at OLTP single-record writes; columnar stores excel at OLAP analytical scans and aggregations.",
+    "complexity": "high",
+    "length_chars": 118,
+    "estimated_tokens": 39
+  },
+  {
+    "id": "prompt_179",
+    "prompt": "Classify whether this email is Spam or Ham: 'Congratulations! You won a $1000 Walmart gift card. Click this link immediately to claim your prize.' Step by step.",
+    "category": "classification",
+    "ground_truth": "Spam",
+    "complexity": "low",
+    "length_chars": 160,
+    "estimated_tokens": 50
+  },
+  {
+    "id": "prompt_166",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'The battery lasted only two hours and customer support was completely unhelpful.' Please answer concisely.",
+    "category": "classification",
+    "ground_truth": "Negative",
+    "complexity": "low",
+    "length_chars": 180,
+    "estimated_tokens": 55
+  },
+  {
+    "id": "prompt_183",
+    "prompt": "Classify the intent of this user query [Book Flight, Cancel Flight, Flight Status, Baggage Policy]: 'Is flight AA 204 from JFK on time today?' Be thorough and precise.",
+    "category": "classification",
+    "ground_truth": "Flight Status",
+    "complexity": "low",
+    "length_chars": 167,
+    "estimated_tokens": 51
+  },
+  {
+    "id": "prompt_50",
+    "prompt": "Write a Python function `is_palindrome(s)` that returns True if a string is identical forwards and backwards.",
+    "category": "coding",
+    "ground_truth": "def is_palindrome(s): return s == s[::-1]",
+    "complexity": "low",
+    "length_chars": 109,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_143",
+    "prompt": "Summarize the following passage into one sentence: The immune system is a complex network of biological processes that protects an organism from diseases. It detects and destroys pathogens including viruses, parasitic worms, and bacteria, while distinguishing them from the organism's own healthy tissue. Be thorough and precise.",
+    "category": "summarization",
+    "ground_truth": "The immune system protects organisms from diverse pathogens by distinguishing them from healthy cells.",
+    "complexity": "low",
+    "length_chars": 329,
+    "estimated_tokens": 92
+  },
+  {
+    "id": "prompt_222",
+    "prompt": "Explain the difference between L1 and L2 regularization in machine learning and how they affect feature sparsity. Provide a brief explanation.",
+    "category": "general",
+    "ground_truth": "L1 (Lasso) induces sparsity by driving coefficients to zero; L2 (Ridge) shrinks coefficients smoothly.",
+    "complexity": "medium",
+    "length_chars": 142,
+    "estimated_tokens": 45
+  },
+  {
+    "id": "prompt_154",
+    "prompt": "Summarize the core trade-off described in the CAP theorem for distributed data stores. Step by step.",
+    "category": "summarization",
+    "ground_truth": "In a network partition, a system can guarantee either Consistency or Availability, but not both.",
+    "complexity": "medium",
+    "length_chars": 100,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_129",
+    "prompt": "What was the Bretton Woods Agreement of 1944 and what international institutions did it establish? Step by step.",
+    "category": "question_answering",
+    "ground_truth": "IMF and World Bank, pegged currencies to USD backed by gold",
+    "complexity": "high",
+    "length_chars": 112,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_59",
+    "prompt": "Write a Python function `reverse_list(lst)` that reverses a list in-place. Step by step.",
+    "category": "coding",
+    "ground_truth": "def reverse_list(lst): lst.reverse()",
+    "complexity": "low",
+    "length_chars": 88,
+    "estimated_tokens": 32
+  },
+  {
+    "id": "prompt_55",
+    "prompt": "Write a Python function `reverse_list(lst)` that reverses a list in-place.",
+    "category": "coding",
+    "ground_truth": "def reverse_list(lst): lst.reverse()",
+    "complexity": "low",
+    "length_chars": 74,
+    "estimated_tokens": 28
+  },
+  {
+    "id": "prompt_23",
+    "prompt": "A cylindrical tank has radius 3m and height 5m. What is its volume in terms of pi? (V = pi * r^2 * h) Be thorough and precise.",
+    "category": "math_reasoning",
+    "ground_truth": "45pi",
+    "complexity": "medium",
+    "length_chars": 126,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_7",
+    "prompt": "Solve for x: 3x + 15 = 45. What is the value of x? Provide a brief explanation.",
+    "category": "math_reasoning",
+    "ground_truth": "10",
+    "complexity": "low",
+    "length_chars": 79,
+    "estimated_tokens": 29
+  },
+  {
+    "id": "prompt_8",
+    "prompt": "Solve for x: 3x + 15 = 45. What is the value of x? Be thorough and precise.",
+    "category": "math_reasoning",
+    "ground_truth": "10",
+    "complexity": "low",
+    "length_chars": 75,
+    "estimated_tokens": 28
+  },
+  {
+    "id": "prompt_108",
+    "prompt": "Which planet in our solar system has the highest surface temperature, and why? Be thorough and precise.",
+    "category": "question_answering",
+    "ground_truth": "Venus, due to thick CO2 atmosphere and greenhouse effect",
+    "complexity": "medium",
+    "length_chars": 103,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_151",
+    "prompt": "Summarize the core trade-off described in the CAP theorem for distributed data stores. Please answer concisely.",
+    "category": "summarization",
+    "ground_truth": "In a network partition, a system can guarantee either Consistency or Availability, but not both.",
+    "complexity": "medium",
+    "length_chars": 111,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_22",
+    "prompt": "A cylindrical tank has radius 3m and height 5m. What is its volume in terms of pi? (V = pi * r^2 * h) Provide a brief explanation.",
+    "category": "math_reasoning",
+    "ground_truth": "45pi",
+    "complexity": "medium",
+    "length_chars": 130,
+    "estimated_tokens": 42
+  },
+  {
+    "id": "prompt_139",
+    "prompt": "Explain how public-key cryptography (such as RSA) enables secure communication without sharing a secret key in advance. Step by step.",
+    "category": "question_answering",
+    "ground_truth": "Asymmetric key pairs: public key encrypts, private key decrypts",
+    "complexity": "medium",
+    "length_chars": 133,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_221",
+    "prompt": "Explain the difference between L1 and L2 regularization in machine learning and how they affect feature sparsity. Please answer concisely.",
+    "category": "general",
+    "ground_truth": "L1 (Lasso) induces sparsity by driving coefficients to zero; L2 (Ridge) shrinks coefficients smoothly.",
+    "complexity": "medium",
+    "length_chars": 138,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_173",
+    "prompt": "Classify the following text into one of [Sports, Business, Politics, Technology]: 'Federal Reserve officials signaled an intention to lower interest rates next quarter.' Be thorough and precise.",
+    "category": "classification",
+    "ground_truth": "Business",
+    "complexity": "low",
+    "length_chars": 194,
+    "estimated_tokens": 58
+  },
+  {
+    "id": "prompt_26",
+    "prompt": "If 5 machines can produce 50 widgets in 5 hours, how many widgets can 10 machines produce in 10 hours? Please answer concisely.",
+    "category": "math_reasoning",
+    "ground_truth": "200",
+    "complexity": "high",
+    "length_chars": 127,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_188",
+    "prompt": "Classify the logical fallacy present in: 'My grandfather smoked a pack a day and lived to 95, so smoking cannot be harmful.' Be thorough and precise.",
+    "category": "classification",
+    "ground_truth": "Anecdotal fallacy / Hasty generalization",
+    "complexity": "medium",
+    "length_chars": 149,
+    "estimated_tokens": 47
+  },
+  {
+    "id": "prompt_35",
+    "prompt": "In how many distinct ways can 5 books be arranged on a shelf?",
+    "category": "math_reasoning",
+    "ground_truth": "120",
+    "complexity": "low",
+    "length_chars": 61,
+    "estimated_tokens": 25
+  },
+  {
+    "id": "prompt_57",
+    "prompt": "Write a Python function `reverse_list(lst)` that reverses a list in-place. Provide a brief explanation.",
+    "category": "coding",
+    "ground_truth": "def reverse_list(lst): lst.reverse()",
+    "complexity": "low",
+    "length_chars": 103,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_62",
+    "prompt": "Implement binary search in Python: `def binary_search(arr, target) -> int` returning the index or -1. Provide a brief explanation.",
+    "category": "coding",
+    "ground_truth": "def binary_search(arr, target): ...",
+    "complexity": "medium",
+    "length_chars": 130,
+    "estimated_tokens": 42
+  },
+  {
+    "id": "prompt_70",
+    "prompt": "Write a function `merge_intervals(intervals)` that merges overlapping interval pairs.",
+    "category": "coding",
+    "ground_truth": "def merge_intervals(intervals): ...",
+    "complexity": "high",
+    "length_chars": 85,
+    "estimated_tokens": 31
+  },
+  {
+    "id": "prompt_189",
+    "prompt": "Classify the logical fallacy present in: 'My grandfather smoked a pack a day and lived to 95, so smoking cannot be harmful.' Step by step.",
+    "category": "classification",
+    "ground_truth": "Anecdotal fallacy / Hasty generalization",
+    "complexity": "medium",
+    "length_chars": 138,
+    "estimated_tokens": 44
+  },
+  {
+    "id": "prompt_6",
+    "prompt": "Solve for x: 3x + 15 = 45. What is the value of x? Please answer concisely.",
+    "category": "math_reasoning",
+    "ground_truth": "10",
+    "complexity": "low",
+    "length_chars": 75,
+    "estimated_tokens": 28
+  },
+  {
+    "id": "prompt_28",
+    "prompt": "If 5 machines can produce 50 widgets in 5 hours, how many widgets can 10 machines produce in 10 hours? Be thorough and precise.",
+    "category": "math_reasoning",
+    "ground_truth": "200",
+    "complexity": "high",
+    "length_chars": 127,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_163",
+    "prompt": "Provide a concise abstract summarizing how Transformer self-attention mechanisms replace recurrence in natural language processing. Be thorough and precise.",
+    "category": "summarization",
+    "ground_truth": "Self-attention computes pairwise token dependencies simultaneously, enabling massive parallel training without recurrence.",
+    "complexity": "high",
+    "length_chars": 156,
+    "estimated_tokens": 49
+  }
+]

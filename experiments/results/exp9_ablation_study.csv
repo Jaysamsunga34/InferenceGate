@@ -1,0 +1,6 @@
+configuration,quality,cost_usd,p95_latency_ms,violations
+Full Adaptive Router,0.812,0.0011,224.0,0
+Ablation: No Prompt Class / Embeddings,0.724,0.0013,258.0,3
+Ablation: No Queue-Awareness,0.805,0.0011,345.0,6
+Ablation: No Memory Admission Check,0.81,0.0011,235.0,8
+Ablation: No Learned Quality Predictor,0.695,0.0018,280.0,5

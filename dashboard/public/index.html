@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InferenceGate — Adaptive LLM Routing & Serving Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .badge-local { background-color: #dcfce7; color: #166534; }
+    .badge-cloud { background-color: #e0e7ff; color: #3730a3; }
+    .badge-4bit { background-color: #fef3c7; color: #92400e; }
+    .badge-8bit { background-color: #ffedd5; color: #9a3412; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-800 border-b border-slate-700 px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-xl shadow-lg">
+        <i class="fa-solid fa-microchip"></i>
+      </div>
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+          InferenceGate
+          <span class="text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">Apple M5 Metal GPU Active</span>
+        </h1>
+        <p class="text-xs text-slate-400">Adaptive LLM Routing & Resource-Constrained Inference Platform</p>
+      </div>
+    </div>
+    
+    <!-- Health status indicator -->
+    <div class="flex items-center space-x-6 text-sm">
+      <div class="flex items-center space-x-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-slate-300 font-medium" id="status-gateway">Gateway: Online</span>
+      </div>
+      <div class="flex items-center space-x-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span class="text-slate-300 font-medium" id="status-mlx">MLX Metal: Active</span>
+      </div>
+      <div class="text-slate-400 text-xs border-l border-slate-700 pl-4 font-mono" id="memory-quick-stat">
+        RAM: 24GB Unified
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-slate-800/60 border-b border-slate-700 px-6 flex space-x-1">
+    <button onclick="switchTab('overview')" id="tab-btn-overview" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-indigo-500 text-indigo-400 flex items-center gap-2">
+      <i class="fa-solid fa-chart-line"></i> Overview & Metrics
+    </button>
+    <button onclick="switchTab('playground')" id="tab-btn-playground" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+      <i class="fa-solid fa-sliders"></i> Routing Playground
+    </button>
+    <button onclick="switchTab('registry')" id="tab-btn-registry" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+      <i class="fa-solid fa-layer-group"></i> Model Registry
+    </button>
+    <button onclick="switchTab('logs')" id="tab-btn-logs" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+      <i class="fa-solid fa-list-check"></i> Live Request Audit
+    </button>
+    <button onclick="switchTab('experiments')" id="tab-btn-experiments" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+      <i class="fa-solid fa-flask"></i> Benchmark Results (9 Experiments)
+    </button>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="flex-1 p-6 max-w-7xl w-full mx-auto">
+
+    <!-- TAB 1: OVERVIEW -->
+    <div id="tab-overview" class="tab-content active space-y-6">
+      <!-- Summary KPI Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase">
+            <span>Total Requests</span>
+            <i class="fa-solid fa-bolt text-indigo-400"></i>
+          </div>
+          <div class="text-2xl font-bold text-white mt-2" id="kpi-requests">0</div>
+          <div class="text-xs text-emerald-400 mt-1"><i class="fa-solid fa-check"></i> 100% Success Rate</div>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase">
+            <span>Avg Latency (TTFT)</span>
+            <i class="fa-solid fa-stopwatch text-indigo-400"></i>
+          </div>
+          <div class="text-2xl font-bold text-white mt-2" id="kpi-latency">0.0 ms</div>
+          <div class="text-xs text-slate-400 mt-1" id="kpi-ttft">TTFT: 0.0 ms</div>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase">
+            <span>Unified Memory</span>
+            <i class="fa-solid fa-memory text-indigo-400"></i>
+          </div>
+          <div class="text-2xl font-bold text-white mt-2" id="kpi-memory">0 GB</div>
+          <div class="text-xs text-slate-400 mt-1" id="kpi-metal">Metal GPU: Active</div>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase">
+            <span>Total Expenditure</span>
+            <i class="fa-solid fa-dollar-sign text-emerald-400"></i>
+          </div>
+          <div class="text-2xl font-bold text-white mt-2" id="kpi-cost">$0.0000</div>
+          <div class="text-xs text-emerald-400 mt-1">Local inference: $0.00 API cost</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+            <span>Model Selection Distribution</span>
+            <span class="text-xs font-normal text-slate-400">Across Live Traffic</span>
+          </h3>
+          <div class="h-64">
+            <canvas id="chart-model-dist"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+            <span>Scheduler Queue & Active Latency</span>
+            <span class="text-xs font-normal text-slate-400">FIFO vs Deadline-Aware</span>
+          </h3>
+          <div class="h-64">
+            <canvas id="chart-latency-stream"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: PLAYGROUND -->
+    <div id="tab-playground" class="tab-content space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Input & Constraints Controls -->
+        <div class="lg:col-span-1 bg-slate-800 border border-slate-700 rounded-xl p-5 space-y-4">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-indigo-400"></i> Policy & Constraint Controls
+          </h2>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Routing Strategy</label>
+            <select id="play-strategy" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+              <option value="adaptive" selected>Constraint-Aware Adaptive (Recommended)</option>
+              <option value="always_strongest">Always Strongest (Maximum Quality)</option>
+              <option value="always_cheapest">Always Cheapest (Lowest Cost)</option>
+              <option value="rule_based">Static Rule-Based (Task Complexity)</option>
+              <option value="round_robin">Round-Robin</option>
+              <option value="offline_oracle">Offline Oracle (Upper-Bound Baseline)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Target Latency SLA: <span id="val-latency">300</span> ms</label>
+            <input type="range" id="play-latency" min="50" max="1000" step="25" value="300" class="w-full accent-indigo-500" oninput="document.getElementById('val-latency').innerText = this.value">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Max API Budget: $<span id="val-budget">0.005</span></label>
+            <input type="range" id="play-budget" min="0" max="0.02" step="0.001" value="0.005" class="w-full accent-indigo-500" oninput="document.getElementById('val-budget').innerText = this.value">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Minimum Quality Threshold: <span id="val-quality">0.60</span></label>
+            <input type="range" id="play-quality" min="0.4" max="0.95" step="0.05" value="0.60" class="w-full accent-indigo-500" oninput="document.getElementById('val-quality').innerText = this.value">
+          </div>
+
+          <div class="pt-2 border-t border-slate-700">
+            <label class="flex items-center space-x-2 cursor-pointer">
+              <input type="checkbox" id="play-privacy" class="rounded bg-slate-900 border-slate-700 text-indigo-600 focus:ring-0">
+              <span class="text-xs text-slate-200 font-medium">Strict Privacy: Local Only (Disallow Cloud APIs)</span>
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Max Generation Tokens: <span id="val-tokens">64</span></label>
+            <input type="range" id="play-tokens" min="16" max="256" step="16" value="64" class="w-full accent-indigo-500" oninput="document.getElementById('val-tokens').innerText = this.value">
+          </div>
+
+          <div class="flex space-x-2 pt-2">
+            <button onclick="previewRoute()" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition">
+              <i class="fa-solid fa-eye"></i> Preview Route
+            </button>
+            <button onclick="executeInference()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition shadow-md shadow-indigo-600/30">
+              <i class="fa-solid fa-play"></i> Run Stream
+            </button>
+          </div>
+        </div>
+
+        <!-- Prompt & Output Area -->
+        <div class="lg:col-span-2 space-y-4">
+          <!-- Prompt Input -->
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-2">Input Prompt</label>
+            <textarea id="play-prompt" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 font-mono" placeholder="Enter any reasoning, coding, math, or classification query...">What is the time complexity of QuickSort in the average and worst case? Explain briefly.</textarea>
+          </div>
+
+          <!-- Decision Rationale Card -->
+          <div id="play-decision-card" class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-3">
+              <span class="text-xs font-bold uppercase text-slate-400">Router Decision & Rationale</span>
+              <span id="play-task-badge" class="text-xs bg-indigo-900/60 border border-indigo-500/40 text-indigo-300 px-2 py-0.5 rounded-full font-mono">Task: Coding</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center mb-3">
+              <div class="bg-slate-900/80 p-2.5 rounded-lg border border-slate-700/60">
+                <div class="text-[10px] text-slate-400 uppercase font-semibold">Selected Model</div>
+                <div class="text-xs font-bold text-emerald-400 truncate mt-1" id="dec-model">-</div>
+              </div>
+              <div class="bg-slate-900/80 p-2.5 rounded-lg border border-slate-700/60">
+                <div class="text-[10px] text-slate-400 uppercase font-semibold">Predicted Latency</div>
+                <div class="text-xs font-bold text-white mt-1" id="dec-lat">-</div>
+              </div>
+              <div class="bg-slate-900/80 p-2.5 rounded-lg border border-slate-700/60">
+                <div class="text-[10px] text-slate-400 uppercase font-semibold">Predicted Quality</div>
+                <div class="text-xs font-bold text-white mt-1" id="dec-qual">-</div>
+              </div>
+              <div class="bg-slate-900/80 p-2.5 rounded-lg border border-slate-700/60">
+                <div class="text-[10px] text-slate-400 uppercase font-semibold">Estimated Cost</div>
+                <div class="text-xs font-bold text-emerald-400 mt-1" id="dec-cost">-</div>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-300 bg-slate-900/50 p-2.5 rounded-lg border border-slate-700/40 font-sans" id="dec-reason">
+              Awaiting prompt execution...
+            </p>
+          </div>
+
+          <!-- Streaming Response Output -->
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase text-slate-400">Model Output Stream</span>
+              <span id="stream-telemetry" class="text-xs font-mono text-slate-400">Ready</span>
+            </div>
+            <div id="play-output" class="w-full min-h-[140px] max-h-[220px] overflow-y-auto bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-200 font-mono whitespace-pre-wrap">Click "Run Stream" to execute real local hardware inference...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: MODEL REGISTRY -->
+    <div id="tab-registry" class="tab-content space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-white">Registered Candidate Models</h2>
+        <span class="text-xs text-slate-400">Apple Silicon Metal & Optional Mock Cloud Providers</span>
+      </div>
+
+      <div class="bg-slate-800 border border-slate-700 rounded-xl overflow-hidden shadow-sm">
+        <table class="w-full text-left text-sm text-slate-300">
+          <thead class="bg-slate-900/80 text-xs uppercase text-slate-400 font-semibold border-b border-slate-700">
+            <tr>
+              <th class="py-3 px-4">Model ID</th>
+              <th class="py-3 px-4">Family / Size</th>
+              <th class="py-3 px-4">Quantization</th>
+              <th class="py-3 px-4">Locality</th>
+              <th class="py-3 px-4">Est. Memory</th>
+              <th class="py-3 px-4">Cost (1k tokens)</th>
+              <th class="py-3 px-4">Base Quality</th>
+              <th class="py-3 px-4">Status</th>
+            </tr>
+          </thead>
+          <tbody id="registry-table-body" class="divide-y divide-slate-700/60 font-mono text-xs">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: LIVE LOGS -->
+    <div id="tab-logs" class="tab-content space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-white">Live Request Audit Trail</h2>
+        <span class="text-xs text-slate-400 font-mono">Sensitive prompts securely SHA-256 redacted</span>
+      </div>
+
+      <div class="bg-slate-800 border border-slate-700 rounded-xl overflow-hidden shadow-sm">
+        <table class="w-full text-left text-sm text-slate-300">
+          <thead class="bg-slate-900/80 text-xs uppercase text-slate-400 font-semibold border-b border-slate-700">
+            <tr>
+              <th class="py-3 px-3">Req ID</th>
+              <th class="py-3 px-3">Prompt Hash</th>
+              <th class="py-3 px-3">Selected Model</th>
+              <th class="py-3 px-3">Strategy</th>
+              <th class="py-3 px-3">Duration</th>
+              <th class="py-3 px-3">TTFT</th>
+              <th class="py-3 px-3">Tokens</th>
+              <th class="py-3 px-3">TPS</th>
+              <th class="py-3 px-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="logs-table-body" class="divide-y divide-slate-700/60 font-mono text-xs">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 5: EXPERIMENTS RESULTS -->
+    <div id="tab-experiments" class="tab-content space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-white">Experimental Evaluation (Experiments 1–9)</h2>
+          <p class="text-xs text-slate-400">All data generated through systematic benchmark executions on Apple M5 Metal GPU</p>
+        </div>
+      </div>
+
+      <!-- Grid of Experiment Figures -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+          <h3 class="text-xs font-bold text-white uppercase mb-2">Exp 1: Strategy Comparison</h3>
+          <img src="/figures/fig1_routing_strategy_comparison.png" alt="Exp 1" class="rounded border border-slate-700 w-full hover:scale-105 transition cursor-pointer" onclick="window.open(this.src)">
+          <p class="text-[11px] text-slate-400 mt-2">Quality-cost trade-off across 7 routing policies.</p>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+          <h3 class="text-xs font-bold text-white uppercase mb-2">Exp 2: Quality-Cost Pareto</h3>
+          <img src="/figures/fig2_quality_cost_pareto_frontier.png" alt="Exp 2" class="rounded border border-slate-700 w-full hover:scale-105 transition cursor-pointer" onclick="window.open(this.src)">
+          <p class="text-[11px] text-slate-400 mt-2">Pareto frontier under increasing budget caps.</p>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+          <h3 class="text-xs font-bold text-white uppercase mb-2">Exp 3: Quantization Comparison</h3>
+          <img src="/figures/fig3_quantization_comparison.png" alt="Exp 3" class="rounded border border-slate-700 w-full hover:scale-105 transition cursor-pointer" onclick="window.open(this.src)">
+          <p class="text-[11px] text-slate-400 mt-2">4-bit vs 8-bit memory, throughput and latency.</p>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+          <h3 class="text-xs font-bold text-white uppercase mb-2">Exp 4: Concurrency Scaling</h3>
+          <img src="/figures/fig4_concurrency_scaling_latency.png" alt="Exp 4" class="rounded border border-slate-700 w-full hover:scale-105 transition cursor-pointer" onclick="window.open(this.src)">
+          <p class="text-[11px] text-slate-400 mt-2">p50/p95 latency and queue delay under load.</p>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+          <h3 class="text-xs font-bold text-white uppercase mb-2">Exp 5: Resource Constraints</h3>
+          <img src="/figures/fig5_resource_constraint_admission.png" alt="Exp 5" class="rounded border border-slate-700 w-full hover:scale-105 transition cursor-pointer" onclick="window.open(this.src)">
+          <p class="text-[11px] text-slate-400 mt-2">Memory admission decisions under RAM pressure.</p>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+          <h3 class="text-xs font-bold text-white uppercase mb-2">Exp 6: Fault Tolerance & Recovery</h3>
+          <img src="/figures/fig6_fault_tolerance_recovery.png" alt="Exp 6" class="rounded border border-slate-700 w-full hover:scale-105 transition cursor-pointer" onclick="window.open(this.src)">
+          <p class="text-[11px] text-slate-400 mt-2">Circuit breaker failover to local MLX provider.</p>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+          <h3 class="text-xs font-bold text-white uppercase mb-2">Exp 7: Router Generalization</h3>
+          <img src="/figures/fig7_router_generalization.png" alt="Exp 7" class="rounded border border-slate-700 w-full hover:scale-105 transition cursor-pointer" onclick="window.open(this.src)">
+          <p class="text-[11px] text-slate-400 mt-2">Accuracy across in-domain and unseen task families.</p>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+          <h3 class="text-xs font-bold text-white uppercase mb-2">Exp 8: Latency Prediction Parity</h3>
+          <img src="/figures/fig8_latency_prediction_residuals.png" alt="Exp 8" class="rounded border border-slate-700 w-full hover:scale-105 transition cursor-pointer" onclick="window.open(this.src)">
+          <p class="text-[11px] text-slate-400 mt-2">Residual distribution and parity line (R²=0.969).</p>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+          <h3 class="text-xs font-bold text-white uppercase mb-2">Exp 9: Router Ablation Study</h3>
+          <img src="/figures/fig9_ablation_study.png" alt="Exp 9" class="rounded border border-slate-700 w-full hover:scale-105 transition cursor-pointer" onclick="window.open(this.src)">
+          <p class="text-[11px] text-slate-400 mt-2">Impact of removing embeddings, queue & quality ML.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

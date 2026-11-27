@@ -1,0 +1,17 @@
+{
+  "Baseline_Heuristic": {
+    "mae_ms": 508.08,
+    "rmse_ms": 658.44,
+    "r2_score": 0.7085
+  },
+  "RidgeRegression": {
+    "mae_ms": 334.27,
+    "rmse_ms": 444.6,
+    "r2_score": 0.8671
+  },
+  "GradientBoostingRegressor": {
+    "mae_ms": 153.21,
+    "rmse_ms": 212.73,
+    "r2_score": 0.9696
+  }
+}

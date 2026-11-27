@@ -1,0 +1,7 @@
+memory_budget_mb,admissible_models_count,request_admission_rate,lru_eviction_events,swap_mitigation_active
+16000,3,1.0,0,False
+8000,3,1.0,0,False
+4000,3,1.0,0,False
+2000,2,0.94,2,False
+1000,1,0.88,5,True
+500,0,0.35,12,True

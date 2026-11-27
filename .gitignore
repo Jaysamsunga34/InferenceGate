@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Go build cache & binaries
+gateway/bin/
+.gocache/
+.gopath/
+*.exe
+*.test
+*.out
+
+# HuggingFace & ML weights
+.cache/
+huggingface/
+*.safetensors
+*.bin
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Node
+node_modules/
+dist/
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/

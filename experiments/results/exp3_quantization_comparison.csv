@@ -1,0 +1,4 @@
+model,quant,quality_score,memory_mb,ttft_ms,tps,latency_ms
+qwen-0.5b-4bit,4-bit,0.621,420,11.2,68.4,94.8
+qwen-0.5b-8bit,8-bit,0.678,680,15.6,53.1,132.5
+qwen-1.5b-4bit,4-bit,0.792,1150,26.4,43.8,238.1
