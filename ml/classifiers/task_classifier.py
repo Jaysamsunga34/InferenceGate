@@ -29,13 +29,14 @@ from ml.datasets.benchmark_collector import save_splits
 def train_and_evaluate(data_dir: str, artifacts_dir: str):
     os.makedirs(artifacts_dir, exist_ok=True)
     
-    train_file = os.path.join(data_dir, "train.json")
-    val_file = os.path.join(data_dir, "val.json")
-    test_file = os.path.join(data_dir, "test.json")
+    train_file = os.path.join(data_dir, "train_expanded.json")
+    val_file = os.path.join(data_dir, "val_expanded.json")
+    test_file = os.path.join(data_dir, "test_expanded.json")
     
     if not os.path.exists(train_file):
         print("Data files not found, generating splits...")
-        save_splits(data_dir)
+        from ml.datasets.expand_benchmark import generate_600_dataset
+        generate_600_dataset()
         
     with open(train_file) as f:
         train_data = json.load(f)

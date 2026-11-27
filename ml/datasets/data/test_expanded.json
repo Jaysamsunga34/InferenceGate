@@ -1,0 +1,722 @@
+[
+  {
+    "id": "prompt_0170",
+    "prompt": "Write a clean, documented Python function `find_max_70` that returns the maximum element of a list of integers.",
+    "category": "coding",
+    "ground_truth": "def find_max_70",
+    "char_length": 111,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_0003",
+    "prompt": "Solve for x step by step: 20x + 10 = 230. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "11",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0045",
+    "prompt": "Solve for x step by step: 7x + 45 = 73. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "4",
+    "char_length": 73,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0283",
+    "prompt": "What is the primary function of UDP protocol in computing/science? Query #8",
+    "category": "question_answering",
+    "ground_truth": "lightweight connectionless datagram transport",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0592",
+    "prompt": "Explain the fundamental engineering trade-offs of monolithic versus microservice architectures concisely. (Session 18)",
+    "category": "general",
+    "ground_truth": "Monoliths simplify deployment; microservices improve isolation",
+    "char_length": 118,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_0094",
+    "prompt": "Solve for x step by step: 10x + 9 = 99. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "9",
+    "char_length": 73,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0052",
+    "prompt": "Solve for x step by step: 13x + 12 = 90. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "6",
+    "char_length": 74,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0257",
+    "prompt": "Explain the technical significance of asymmetric cryptography concisely. Case #5",
+    "category": "question_answering",
+    "ground_truth": "public key encryption and private key decryption",
+    "char_length": 80,
+    "estimated_tokens": 28
+  },
+  {
+    "id": "prompt_0500",
+    "prompt": "Explain the fundamental engineering trade-offs of L1 versus L2 regularization concisely. (Session 0)",
+    "category": "general",
+    "ground_truth": "L1 induces sparsity; L2 shrinks weights smoothly",
+    "char_length": 100,
+    "estimated_tokens": 33
+  },
+  {
+    "id": "prompt_0517",
+    "prompt": "Explain the fundamental engineering trade-offs of monolithic versus microservice architectures concisely. (Session 3)",
+    "category": "general",
+    "ground_truth": "Monoliths simplify deployment; microservices improve isolation",
+    "char_length": 117,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_0529",
+    "prompt": "Explain the fundamental engineering trade-offs of compile-time versus runtime polymorphism concisely. (Session 5)",
+    "category": "general",
+    "ground_truth": "Compile-time uses templates/overloading; runtime uses virtual tables",
+    "char_length": 113,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_0208",
+    "prompt": "What is the primary function of DNS resolution in computing/science? Query #0",
+    "category": "question_answering",
+    "ground_truth": "translating human-readable hostnames to IP addresses",
+    "char_length": 77,
+    "estimated_tokens": 27
+  },
+  {
+    "id": "prompt_0351",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'Screen died within two days and support refused refund.' (Sample 10)",
+    "category": "classification",
+    "ground_truth": "Negative",
+    "char_length": 142,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_0215",
+    "prompt": "Explain the technical significance of CAP theorem concisely. Case #1",
+    "category": "question_answering",
+    "ground_truth": "trade-off between consistency, availability, and partition tolerance",
+    "char_length": 68,
+    "estimated_tokens": 25
+  },
+  {
+    "id": "prompt_0288",
+    "prompt": "What is the primary function of DNS resolution in computing/science? Query #8",
+    "category": "question_answering",
+    "ground_truth": "translating human-readable hostnames to IP addresses",
+    "char_length": 77,
+    "estimated_tokens": 27
+  },
+  {
+    "id": "prompt_0278",
+    "prompt": "Provide an authoritative explanation of DNS resolution. ID #7",
+    "category": "question_answering",
+    "ground_truth": "translating human-readable hostnames to IP addresses",
+    "char_length": 61,
+    "estimated_tokens": 23
+  },
+  {
+    "id": "prompt_0159",
+    "prompt": "Write a clean, documented Python function `merge_intervals_59` that merges overlapping closed intervals in a list of pairs.",
+    "category": "coding",
+    "ground_truth": "def merge_intervals_59",
+    "char_length": 123,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_0109",
+    "prompt": "Write a clean, documented Python function `merge_intervals_9` that merges overlapping closed intervals in a list of pairs.",
+    "category": "coding",
+    "ground_truth": "def merge_intervals_9",
+    "char_length": 122,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_0118",
+    "prompt": "Write a clean, documented Python function `binary_search_18` that implements binary search on sorted list arr returning index or -1.",
+    "category": "coding",
+    "ground_truth": "def binary_search_18",
+    "char_length": 132,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_0270",
+    "prompt": "Provide an authoritative explanation of mitochondria. ID #7",
+    "category": "question_answering",
+    "ground_truth": "ATP synthesis through oxidative phosphorylation",
+    "char_length": 59,
+    "estimated_tokens": 22
+  },
+  {
+    "id": "prompt_0137",
+    "prompt": "Write a clean, documented Python function `two_sum_37` that returns indices of two numbers in nums that add up to target.",
+    "category": "coding",
+    "ground_truth": "def two_sum_37",
+    "char_length": 121,
+    "estimated_tokens": 38
+  },
+  {
+    "id": "prompt_0106",
+    "prompt": "Write a clean, documented Python function `remove_duplicates_6` that returns list with duplicates removed while maintaining order.",
+    "category": "coding",
+    "ground_truth": "def remove_duplicates_6",
+    "char_length": 130,
+    "estimated_tokens": 40
+  },
+  {
+    "id": "prompt_0306",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'Screen died within two days and support refused refund.' (Sample 1)",
+    "category": "classification",
+    "ground_truth": "Negative",
+    "char_length": 141,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_0008",
+    "prompt": "Solve for x step by step: 25x + 39 = 239. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "8",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0309",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'Software crashed constantly and corrupted local project files.' (Sample 1)",
+    "category": "classification",
+    "ground_truth": "Negative",
+    "char_length": 148,
+    "estimated_tokens": 45
+  },
+  {
+    "id": "prompt_0448",
+    "prompt": "Summarize the following passage into exactly one clear sentence: 'Photosynthesis converts solar light energy into chemical energy stored in glucose while generating oxygen as a byproduct.' (Text ID 12)",
+    "category": "summarization",
+    "ground_truth": "Photosynthesis converts light into chemical energy and oxygen.",
+    "char_length": 201,
+    "estimated_tokens": 58
+  },
+  {
+    "id": "prompt_0576",
+    "prompt": "Explain the fundamental engineering trade-offs of horizontal versus vertical database scaling concisely. (Session 15)",
+    "category": "general",
+    "ground_truth": "Vertical upgrades single machine; horizontal adds nodes",
+    "char_length": 117,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_0291",
+    "prompt": "Explain the technical significance of ribosomes concisely. Case #9",
+    "category": "question_answering",
+    "ground_truth": "protein translation and synthesis",
+    "char_length": 66,
+    "estimated_tokens": 24
+  },
+  {
+    "id": "prompt_0378",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'Superb computational efficiency and seamless Metal acceleration.' (Sample 15)",
+    "category": "classification",
+    "ground_truth": "Positive",
+    "char_length": 151,
+    "estimated_tokens": 45
+  },
+  {
+    "id": "prompt_0250",
+    "prompt": "Explain the technical significance of mitochondria concisely. Case #5",
+    "category": "question_answering",
+    "ground_truth": "ATP synthesis through oxidative phosphorylation",
+    "char_length": 69,
+    "estimated_tokens": 25
+  },
+  {
+    "id": "prompt_0571",
+    "prompt": "Explain the fundamental engineering trade-offs of horizontal versus vertical database scaling concisely. (Session 14)",
+    "category": "general",
+    "ground_truth": "Vertical upgrades single machine; horizontal adds nodes",
+    "char_length": 117,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_0357",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'The package arrived on Wednesday in standard packaging.' (Sample 11)",
+    "category": "classification",
+    "ground_truth": "Neutral",
+    "char_length": 142,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_0135",
+    "prompt": "Write a clean, documented Python function `sum_multiples_35` that returns the sum of all integers up to n divisible by 3 or 5.",
+    "category": "coding",
+    "ground_truth": "def sum_multiples_35",
+    "char_length": 126,
+    "estimated_tokens": 39
+  },
+  {
+    "id": "prompt_0556",
+    "prompt": "Explain the fundamental engineering trade-offs of horizontal versus vertical database scaling concisely. (Session 11)",
+    "category": "general",
+    "ground_truth": "Vertical upgrades single machine; horizontal adds nodes",
+    "char_length": 117,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_0518",
+    "prompt": "Explain the fundamental engineering trade-offs of row versus column database storage concisely. (Session 3)",
+    "category": "general",
+    "ground_truth": "Row stores excel for OLTP writes; columnar for OLAP analytics",
+    "char_length": 107,
+    "estimated_tokens": 34
+  },
+  {
+    "id": "prompt_0218",
+    "prompt": "Explain the technical significance of DNS resolution concisely. Case #1",
+    "category": "question_answering",
+    "ground_truth": "translating human-readable hostnames to IP addresses",
+    "char_length": 71,
+    "estimated_tokens": 25
+  },
+  {
+    "id": "prompt_0075",
+    "prompt": "Solve for x step by step: 21x + 40 = 145. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "5",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0102",
+    "prompt": "Write a clean, documented Python function `count_vowels_2` that returns the integer count of vowels in string text.",
+    "category": "coding",
+    "ground_truth": "def count_vowels_2",
+    "char_length": 115,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_0469",
+    "prompt": "Summarize the following passage into exactly one clear sentence: 'Distributed consensus protocols such as Raft and Paxos ensure replicated state machine consistency across network partitions.' (Text ID 17)",
+    "category": "summarization",
+    "ground_truth": "Consensus protocols ensure replicated state machine consistency.",
+    "char_length": 205,
+    "estimated_tokens": 59
+  },
+  {
+    "id": "prompt_0009",
+    "prompt": "Solve for x step by step: 10x + 33 = 143. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "11",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0074",
+    "prompt": "Solve for x step by step: 5x + 26 = 36. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "2",
+    "char_length": 73,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0561",
+    "prompt": "Explain the fundamental engineering trade-offs of horizontal versus vertical database scaling concisely. (Session 12)",
+    "category": "general",
+    "ground_truth": "Vertical upgrades single machine; horizontal adds nodes",
+    "char_length": 117,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_0468",
+    "prompt": "Summarize the following passage into exactly one clear sentence: 'Photosynthesis converts solar light energy into chemical energy stored in glucose while generating oxygen as a byproduct.' (Text ID 17)",
+    "category": "summarization",
+    "ground_truth": "Photosynthesis converts light into chemical energy and oxygen.",
+    "char_length": 201,
+    "estimated_tokens": 58
+  },
+  {
+    "id": "prompt_0307",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'The package arrived on Wednesday in standard packaging.' (Sample 1)",
+    "category": "classification",
+    "ground_truth": "Neutral",
+    "char_length": 141,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_0134",
+    "prompt": "Write a clean, documented Python function `filter_evens_34` that returns a new list containing only even integers from nums.",
+    "category": "coding",
+    "ground_truth": "def filter_evens_34",
+    "char_length": 124,
+    "estimated_tokens": 39
+  },
+  {
+    "id": "prompt_0405",
+    "prompt": "Summarize the following passage into exactly one clear sentence: 'Distributed consensus protocols such as Raft and Paxos ensure replicated state machine consistency across network partitions.' (Text ID 1)",
+    "category": "summarization",
+    "ground_truth": "Consensus protocols ensure replicated state machine consistency.",
+    "char_length": 204,
+    "estimated_tokens": 59
+  },
+  {
+    "id": "prompt_0595",
+    "prompt": "Explain the fundamental engineering trade-offs of L1 versus L2 regularization concisely. (Session 19)",
+    "category": "general",
+    "ground_truth": "L1 induces sparsity; L2 shrinks weights smoothly",
+    "char_length": 101,
+    "estimated_tokens": 33
+  },
+  {
+    "id": "prompt_0244",
+    "prompt": "What is the primary function of Amdahl's Law in computing/science? Query #4",
+    "category": "question_answering",
+    "ground_truth": "parallel speedup limitation by the serial task fraction",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0582",
+    "prompt": "Explain the fundamental engineering trade-offs of monolithic versus microservice architectures concisely. (Session 16)",
+    "category": "general",
+    "ground_truth": "Monoliths simplify deployment; microservices improve isolation",
+    "char_length": 118,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_0209",
+    "prompt": "What is the primary function of virtual memory in computing/science? Query #0",
+    "category": "question_answering",
+    "ground_truth": "abstracting physical memory with page tables and swap space",
+    "char_length": 77,
+    "estimated_tokens": 27
+  },
+  {
+    "id": "prompt_0267",
+    "prompt": "Define how asymmetric cryptography operates in modern computer systems. Ref #6",
+    "category": "question_answering",
+    "ground_truth": "public key encryption and private key decryption",
+    "char_length": 78,
+    "estimated_tokens": 27
+  },
+  {
+    "id": "prompt_0323",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'Superb computational efficiency and seamless Metal acceleration.' (Sample 4)",
+    "category": "classification",
+    "ground_truth": "Positive",
+    "char_length": 150,
+    "estimated_tokens": 45
+  },
+  {
+    "id": "prompt_0535",
+    "prompt": "Explain the fundamental engineering trade-offs of L1 versus L2 regularization concisely. (Session 7)",
+    "category": "general",
+    "ground_truth": "L1 induces sparsity; L2 shrinks weights smoothly",
+    "char_length": 100,
+    "estimated_tokens": 33
+  },
+  {
+    "id": "prompt_0429",
+    "prompt": "Summarize the following passage into exactly one clear sentence: 'Distributed consensus protocols such as Raft and Paxos ensure replicated state machine consistency across network partitions.' (Text ID 7)",
+    "category": "summarization",
+    "ground_truth": "Consensus protocols ensure replicated state machine consistency.",
+    "char_length": 204,
+    "estimated_tokens": 59
+  },
+  {
+    "id": "prompt_0083",
+    "prompt": "Solve for x step by step: 21x + 35 = 140. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "5",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0040",
+    "prompt": "Solve for x step by step: 20x + 39 = 159. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "6",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0252",
+    "prompt": "Explain the technical significance of TCP protocol concisely. Case #5",
+    "category": "question_answering",
+    "ground_truth": "reliable connection-oriented byte stream transmission",
+    "char_length": 69,
+    "estimated_tokens": 25
+  },
+  {
+    "id": "prompt_0122",
+    "prompt": "Write a clean, documented Python function `count_vowels_22` that returns the integer count of vowels in string text.",
+    "category": "coding",
+    "ground_truth": "def count_vowels_22",
+    "char_length": 116,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_0413",
+    "prompt": "Summarize the following passage into exactly one clear sentence: 'Distributed consensus protocols such as Raft and Paxos ensure replicated state machine consistency across network partitions.' (Text ID 3)",
+    "category": "summarization",
+    "ground_truth": "Consensus protocols ensure replicated state machine consistency.",
+    "char_length": 204,
+    "estimated_tokens": 59
+  },
+  {
+    "id": "prompt_0240",
+    "prompt": "What is the primary function of mitochondria in computing/science? Query #4",
+    "category": "question_answering",
+    "ground_truth": "ATP synthesis through oxidative phosphorylation",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0069",
+    "prompt": "Solve for x step by step: 20x + 49 = 149. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "5",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0070",
+    "prompt": "Solve for x step by step: 25x + 24 = 224. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "8",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0190",
+    "prompt": "Write a clean, documented Python function `find_max_90` that returns the maximum element of a list of integers.",
+    "category": "coding",
+    "ground_truth": "def find_max_90",
+    "char_length": 111,
+    "estimated_tokens": 35
+  },
+  {
+    "id": "prompt_0082",
+    "prompt": "Solve for x step by step: 20x + 13 = 233. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "11",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0520",
+    "prompt": "Explain the fundamental engineering trade-offs of L1 versus L2 regularization concisely. (Session 4)",
+    "category": "general",
+    "ground_truth": "L1 induces sparsity; L2 shrinks weights smoothly",
+    "char_length": 100,
+    "estimated_tokens": 33
+  },
+  {
+    "id": "prompt_0581",
+    "prompt": "Explain the fundamental engineering trade-offs of horizontal versus vertical database scaling concisely. (Session 16)",
+    "category": "general",
+    "ground_truth": "Vertical upgrades single machine; horizontal adds nodes",
+    "char_length": 117,
+    "estimated_tokens": 37
+  },
+  {
+    "id": "prompt_0161",
+    "prompt": "Write a clean, documented Python function `is_palindrome_61` that returns True if string s is a palindrome, ignoring casing.",
+    "category": "coding",
+    "ground_truth": "def is_palindrome_61",
+    "char_length": 124,
+    "estimated_tokens": 39
+  },
+  {
+    "id": "prompt_0543",
+    "prompt": "Explain the fundamental engineering trade-offs of row versus column database storage concisely. (Session 8)",
+    "category": "general",
+    "ground_truth": "Row stores excel for OLTP writes; columnar for OLAP analytics",
+    "char_length": 107,
+    "estimated_tokens": 34
+  },
+  {
+    "id": "prompt_0514",
+    "prompt": "Explain the fundamental engineering trade-offs of compile-time versus runtime polymorphism concisely. (Session 2)",
+    "category": "general",
+    "ground_truth": "Compile-time uses templates/overloading; runtime uses virtual tables",
+    "char_length": 113,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_0488",
+    "prompt": "Summarize the following passage into exactly one clear sentence: 'Photosynthesis converts solar light energy into chemical energy stored in glucose while generating oxygen as a byproduct.' (Text ID 22)",
+    "category": "summarization",
+    "ground_truth": "Photosynthesis converts light into chemical energy and oxygen.",
+    "char_length": 201,
+    "estimated_tokens": 58
+  },
+  {
+    "id": "prompt_0051",
+    "prompt": "Solve for x step by step: 20x + 22 = 262. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "12",
+    "char_length": 75,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0058",
+    "prompt": "Solve for x step by step: 7x + 28 = 56. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "4",
+    "char_length": 73,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0321",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'Screen died within two days and support refused refund.' (Sample 4)",
+    "category": "classification",
+    "ground_truth": "Negative",
+    "char_length": 141,
+    "estimated_tokens": 43
+  },
+  {
+    "id": "prompt_0062",
+    "prompt": "Solve for x step by step: 12x + 20 = 44. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "2",
+    "char_length": 74,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0555",
+    "prompt": "Explain the fundamental engineering trade-offs of L1 versus L2 regularization concisely. (Session 11)",
+    "category": "general",
+    "ground_truth": "L1 induces sparsity; L2 shrinks weights smoothly",
+    "char_length": 101,
+    "estimated_tokens": 33
+  },
+  {
+    "id": "prompt_0059",
+    "prompt": "Solve for x step by step: 20x + 38 = 78. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "2",
+    "char_length": 74,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0222",
+    "prompt": "Define how TCP protocol operates in modern computer systems. Ref #2",
+    "category": "question_answering",
+    "ground_truth": "reliable connection-oriented byte stream transmission",
+    "char_length": 67,
+    "estimated_tokens": 24
+  },
+  {
+    "id": "prompt_0303",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'Superb computational efficiency and seamless Metal acceleration.' (Sample 0)",
+    "category": "classification",
+    "ground_truth": "Positive",
+    "char_length": 150,
+    "estimated_tokens": 45
+  },
+  {
+    "id": "prompt_0194",
+    "prompt": "Write a clean, documented Python function `filter_evens_94` that returns a new list containing only even integers from nums.",
+    "category": "coding",
+    "ground_truth": "def filter_evens_94",
+    "char_length": 124,
+    "estimated_tokens": 39
+  },
+  {
+    "id": "prompt_0158",
+    "prompt": "Write a clean, documented Python function `binary_search_58` that implements binary search on sorted list arr returning index or -1.",
+    "category": "coding",
+    "ground_truth": "def binary_search_58",
+    "char_length": 132,
+    "estimated_tokens": 41
+  },
+  {
+    "id": "prompt_0498",
+    "prompt": "Summarize the following passage into exactly one clear sentence: 'Hardware-accelerated LLM inference leverages unified memory architecture on Apple Silicon to bypass PCIe transfer bottlenecks.' (Text ID 24)",
+    "category": "summarization",
+    "ground_truth": "Unified memory bypasses PCIe bottlenecks for LLM inference.",
+    "char_length": 206,
+    "estimated_tokens": 59
+  },
+  {
+    "id": "prompt_0569",
+    "prompt": "Explain the fundamental engineering trade-offs of compile-time versus runtime polymorphism concisely. (Session 13)",
+    "category": "general",
+    "ground_truth": "Compile-time uses templates/overloading; runtime uses virtual tables",
+    "char_length": 114,
+    "estimated_tokens": 36
+  },
+  {
+    "id": "prompt_0433",
+    "prompt": "Summarize the following passage into exactly one clear sentence: 'Distributed consensus protocols such as Raft and Paxos ensure replicated state machine consistency across network partitions.' (Text ID 8)",
+    "category": "summarization",
+    "ground_truth": "Consensus protocols ensure replicated state machine consistency.",
+    "char_length": 204,
+    "estimated_tokens": 59
+  },
+  {
+    "id": "prompt_0292",
+    "prompt": "Explain the technical significance of TCP protocol concisely. Case #9",
+    "category": "question_answering",
+    "ground_truth": "reliable connection-oriented byte stream transmission",
+    "char_length": 69,
+    "estimated_tokens": 25
+  },
+  {
+    "id": "prompt_0465",
+    "prompt": "Summarize the following passage into exactly one clear sentence: 'Distributed consensus protocols such as Raft and Paxos ensure replicated state machine consistency across network partitions.' (Text ID 16)",
+    "category": "summarization",
+    "ground_truth": "Consensus protocols ensure replicated state machine consistency.",
+    "char_length": 205,
+    "estimated_tokens": 59
+  },
+  {
+    "id": "prompt_0271",
+    "prompt": "Provide an authoritative explanation of ribosomes. ID #7",
+    "category": "question_answering",
+    "ground_truth": "protein translation and synthesis",
+    "char_length": 56,
+    "estimated_tokens": 22
+  },
+  {
+    "id": "prompt_0399",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'Software crashed constantly and corrupted local project files.' (Sample 19)",
+    "category": "classification",
+    "ground_truth": "Negative",
+    "char_length": 149,
+    "estimated_tokens": 45
+  },
+  {
+    "id": "prompt_0002",
+    "prompt": "Solve for x step by step: 7x + 11 = 95. What is the numerical value of x?",
+    "category": "math_reasoning",
+    "ground_truth": "12",
+    "char_length": 73,
+    "estimated_tokens": 26
+  },
+  {
+    "id": "prompt_0388",
+    "prompt": "Classify the sentiment of this review as Positive, Neutral, or Negative: 'Superb computational efficiency and seamless Metal acceleration.' (Sample 17)",
+    "category": "classification",
+    "ground_truth": "Positive",
+    "char_length": 151,
+    "estimated_tokens": 45
+  },
+  {
+    "id": "prompt_0168",
+    "prompt": "Write a clean, documented Python function `binary_search_68` that implements binary search on sorted list arr returning index or -1.",
+    "category": "coding",
+    "ground_truth": "def binary_search_68",
+    "char_length": 132,
+    "estimated_tokens": 41
+  }
+]

@@ -1,0 +1,16 @@
+model_id,short_name,quantization,prompt_idx,prompt_type,input_tokens,output_tokens,ttft_ms,total_duration_ms,tokens_per_second,metal_active_mb,metal_peak_mb,cold_load_sec
+mlx-community/Qwen2.5-0.5B-Instruct-4bit,qwen-0.5b-4bit,4-bit,1,math,53,64,39.12,241.33,265.2,268.43,325.36,0.738
+mlx-community/Qwen2.5-0.5B-Instruct-4bit,qwen-0.5b-4bit,4-bit,2,coding,47,64,11.29,212.94,300.55,268.43,306.91,0.738
+mlx-community/Qwen2.5-0.5B-Instruct-4bit,qwen-0.5b-4bit,4-bit,3,qa,45,64,11.63,213.2,300.18,268.43,305.3,0.738
+mlx-community/Qwen2.5-0.5B-Instruct-4bit,qwen-0.5b-4bit,4-bit,4,classification,58,2,11.98,18.32,109.2,268.43,313.59,0.738
+mlx-community/Qwen2.5-0.5B-Instruct-4bit,qwen-0.5b-4bit,4-bit,5,summarization,48,64,10.82,216.17,296.06,268.43,306.5,0.738
+mlx-community/Qwen2.5-0.5B-Instruct-8bit,qwen-0.5b-8bit,8-bit,1,math,53,64,163.92,493.02,129.81,503.21,548.05,0.589
+mlx-community/Qwen2.5-0.5B-Instruct-8bit,qwen-0.5b-8bit,8-bit,2,coding,47,64,15.38,335.47,190.78,503.21,535.9,0.589
+mlx-community/Qwen2.5-0.5B-Instruct-8bit,qwen-0.5b-8bit,8-bit,3,qa,45,64,15.9,344.84,185.59,503.23,539.07,0.589
+mlx-community/Qwen2.5-0.5B-Instruct-8bit,qwen-0.5b-8bit,8-bit,4,classification,58,2,15.7,25.57,78.22,503.21,538.99,0.589
+mlx-community/Qwen2.5-0.5B-Instruct-8bit,qwen-0.5b-8bit,8-bit,5,summarization,48,51,15.03,273.41,186.53,503.21,541.36,0.589
+mlx-community/Qwen2.5-1.5B-Instruct-4bit,qwen-1.5b-4bit,4-bit,1,math,53,64,63.06,623.72,102.61,831.48,935.82,0.684
+mlx-community/Qwen2.5-1.5B-Instruct-4bit,qwen-1.5b-4bit,4-bit,2,coding,47,64,29.7,565.62,113.15,831.48,906.17,0.684
+mlx-community/Qwen2.5-1.5B-Instruct-4bit,qwen-1.5b-4bit,4-bit,3,qa,45,64,32.76,549.46,116.48,831.48,903.56,0.684
+mlx-community/Qwen2.5-1.5B-Instruct-4bit,qwen-1.5b-4bit,4-bit,4,classification,58,2,33.47,47.21,42.36,831.48,921.31,0.684
+mlx-community/Qwen2.5-1.5B-Instruct-4bit,qwen-1.5b-4bit,4-bit,5,summarization,48,33,29.53,289.82,113.86,831.48,923.29,0.684

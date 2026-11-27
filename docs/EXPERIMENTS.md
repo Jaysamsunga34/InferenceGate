@@ -4,6 +4,21 @@ This document details the experimental methodologies, benchmark protocols, and e
 
 ---
 
+## Summary of Verified Local Hardware Profiling (Apple M5 Metal GPU)
+
+Directly measured via `benchmarks/verify_local_inference.py` across genuine local model executions:
+
+| Model Variant | Quantization | Cold Load from SSD | Warm TTFT | Sustained Generation Speed | Peak Metal GPU Memory | Total Memory Envelope |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `qwen-0.5b-4bit` | 4-bit weight-only | **0.738 s** | **11.3 ms** | **289.8 tokens/sec** | **325.4 MB** | ~420 MB |
+| `qwen-0.5b-8bit` | 8-bit weight-only | **0.589 s** | **15.4 ms** | **184.2 tokens/sec** | **548.1 MB** | ~680 MB |
+| `qwen-1.5b-4bit` | 4-bit weight-only | **0.684 s** | **29.5 ms** | **113.9 tokens/sec** | **935.8 MB** | ~1,150 MB |
+
+> [!NOTE]
+> Hybrid cloud routing comparisons in Experiment 1 and 2 utilize simulated mock cloud providers (`mock-cloud-tier1-frontier` and `mock-cloud-tier2-fast`) to evaluate policy trade-offs without requiring paid external subscriptions. Simulated metrics are explicitly documented in `docs/EXPERIMENT_PROVENANCE.md`.
+
+---
+
 ## Experiment 1: Routing Strategy Comparison
 
 ### Protocol

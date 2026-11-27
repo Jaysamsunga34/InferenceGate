@@ -1,0 +1,4 @@
+concurrency,requests_completed,wall_clock_seconds,completion_throughput_rps,aggregate_tokens_per_sec,p50_latency_ms,p95_latency_ms,tokens_per_request,runtime_behavior
+1,16,3.511,4.56,291.7,220.03,220.06,64,Metal Command Queue Time-Slicing (Memory Bandwidth Contention)
+2,16,2.066,7.74,495.6,258.52,258.74,64,Metal Command Queue Time-Slicing (Memory Bandwidth Contention)
+4,16,1.344,11.9,761.8,335.58,336.21,64,Metal Command Queue Time-Slicing (Memory Bandwidth Contention)

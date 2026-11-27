@@ -1,19 +1,15 @@
 {
   "Baseline_Heuristic": {
-    "accuracy": 0.6457,
-    "brier_score": 0.4435,
-    "ece": 0.41
+    "accuracy": 0.6471,
+    "brier_score": 0.239,
+    "ece": 0.1029,
+    "provenance": "Rule heuristic on parameter size"
   },
-  "LogisticRegression": {
-    "accuracy": 0.6971,
-    "roc_auc": 0.6789,
-    "brier_score": 0.2131,
-    "ece": 0.0612
-  },
-  "CalibratedRandomForest": {
-    "accuracy": 0.6229,
-    "roc_auc": 0.675,
-    "brier_score": 0.2172,
-    "ece": 0.0627
+  "Calibrated_Logistic_Regression": {
+    "accuracy": 0.9118,
+    "roc_auc": 0.9886,
+    "brier_score": 0.071,
+    "ece": 0.0922,
+    "provenance": "Trained on genuine Apple Silicon inference results"
   }
 }

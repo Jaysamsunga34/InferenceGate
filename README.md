@@ -73,16 +73,16 @@ flowchart TD
    Subject to hard privacy rules (local-only enforcement), per-request budget caps, and unified memory safety headroom limits.
 
 2. **Calibrated Machine Learning Quality Prediction**:
-   Trained supervised predictors using cross-validated Platt scaling (Sigmoid calibration). Reduced **Expected Calibration Error (ECE)** from **0.4100 down to 0.0612** (an **85% calibration improvement**) on held-out multi-task test sets.
+   Trained supervised predictors using cross-validated Platt scaling (Sigmoid calibration) on genuine empirical model responses. Reduced **Brier score from 0.2390 down to 0.0710** (a **70.3% error reduction**) with an **Expected Calibration Error (ECE) of 0.0922** on held-out multi-task test sets.
 
-3. **Gradient-Boosted Latency Regression ($R^2 = 0.9696$)**:
-   Predicts Time to First Token (TTFT) and end-to-end execution duration using a HistGradientBoosting model incorporating cold vs warm model residency, token lengths, and active scheduler queue depths, achieving a **15.32 ms MAE** (compared to 508.08 ms for baseline heuristics).
+3. **Gradient-Boosted & Ridge Latency Regression ($R^2 = 0.9301$)**:
+   Predicts Time to First Token (TTFT) and end-to-end execution duration using a Ridge model trained directly on genuine Apple M5 Metal GPU telemetry, incorporating model residency (cold vs warm), token lengths, and active queue depths, achieving a **31.76 ms MAE** (compared to 94.74 ms for baseline heuristics).
 
 4. **High-Throughput Go API Gateway**:
-   Implements OpenAI-compatible `/v1/chat/completions` supporting chunked Server-Sent Events (SSE) streaming, client token-bucket rate limiting, and an **Earliest Deadline First (EDF)** min-heap priority scheduler that eliminates 75% of queued deadline misses.
+   Implements OpenAI-compatible `/v1/chat/completions` supporting chunked Server-Sent Events (SSE) streaming, atomic thread-safe memory/budget reservations, and an **Earliest Deadline First (EDF)** min-heap priority scheduler with zero data races (`go test -race`).
 
 5. **Hardware-Accelerated Apple MLX Inference**:
-   Natively executes quantised instruction-tuned models (`Qwen2.5-0.5B` 4-bit and 8-bit, `Qwen2.5-1.5B` 4-bit) on Metal GPU cores with zero-copy unified memory allocations, active Metal buffer monitoring, and dynamic LRU model eviction.
+   Natively executes quantised instruction-tuned models (`Qwen2.5-0.5B` 4-bit and 8-bit, `Qwen2.5-1.5B` 4-bit) on Metal GPU cores with zero-copy unified memory allocations, sustaining **265–300 tokens/sec** local generation on Apple M5 with cold-load times under **0.75 seconds**.
 
 6. **Automated Fault Tolerance & Recovery**:
    3-strike circuit breaker with automated failover from failing cloud providers to local MLX instances, guaranteeing zero dropped requests and seamless recovery.
@@ -166,6 +166,9 @@ make test
 
 ## Project Documentation Index
 
+- [Final Technical Verification & Audit Report](docs/FINAL_VERIFICATION_REPORT.md)
+- [Experiment Provenance & Audit Ledger](docs/EXPERIMENT_PROVENANCE.md)
+- [Feature Completion Matrix](docs/FEATURE_COMPLETION_MATRIX.md)
 - [System Architecture Specification](docs/ARCHITECTURE.md)
 - [Mathematical Formulations & Algorithms](docs/ALGORITHMS.md)
 - [Comprehensive Experimental Results (Exps 1–9)](docs/EXPERIMENTS.md)

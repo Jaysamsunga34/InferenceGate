@@ -126,6 +126,12 @@ func (h *GatewayHandler) HandleChatCompletions(w http.ResponseWriter, r *http.Re
 		maxTokens = 128
 	}
 
+	// Route policy
+	policy := req.InferenceGate
+	if policy == nil {
+		policy = &InferenceGatePolicy{Strategy: "adaptive"}
+	}
+
 	// Admission control validation
 	if err := h.admission.ValidateRequest(r, prompt, maxTokens); err != nil {
 		telemetry.GlobalMetrics.RecordAdmissionRejection()
@@ -133,11 +139,14 @@ func (h *GatewayHandler) HandleChatCompletions(w http.ResponseWriter, r *http.Re
 		return
 	}
 
-	// Route selection
-	policy := req.InferenceGate
-	if policy == nil {
-		policy = &InferenceGatePolicy{Strategy: "adaptive"}
+	// Atomic Budget Reservation
+	budgetResID, err := h.admission.ReserveBudget(policy.MaxBudgetUSD)
+	if err != nil {
+		telemetry.GlobalMetrics.RecordAdmissionRejection()
+		http.Error(w, fmt.Sprintf(`{"error":{"message":"%s","type":"budget_reservation_error"}}`, err.Error()), http.StatusTooManyRequests)
+		return
 	}
+	defer h.admission.ReleaseBudget(budgetResID)
 
 	routeReq := routing.RouteRequest{
 		Prompt:          prompt,
@@ -162,6 +171,29 @@ func (h *GatewayHandler) HandleChatCompletions(w http.ResponseWriter, r *http.Re
 		decision = dec
 		selectedModel = dec.SelectedModel
 	}
+
+	// Atomic Memory Reservation for local models
+	var memResID string
+	if decision != nil {
+		if chosen, ok := decision.CandidateAssessments[selectedModel]; ok && chosen.IsLocal {
+			mID, err := h.admission.ReserveMemory(selectedModel, chosen.EstimatedMemoryMB)
+			if err != nil {
+				telemetry.GlobalMetrics.RecordAdmissionRejection()
+				http.Error(w, fmt.Sprintf(`{"error":{"message":"%s","type":"memory_reservation_error"}}`, err.Error()), http.StatusServiceUnavailable)
+				return
+			}
+			memResID = mID
+		}
+	}
+	defer h.admission.ReleaseMemory(memResID)
+
+	// OpenTelemetry W3C Trace Context Propagation
+	traceID := r.Header.Get("traceparent")
+	if traceID == "" {
+		traceID = fmt.Sprintf("00-%016x%016x-%016x-01", time.Now().UnixNano(), time.Now().Unix(), time.Now().UnixNano()&0xFFFFFFFFFFFFFFF)
+	}
+	w.Header().Set("X-Trace-ID", traceID)
+	w.Header().Set("traceparent", traceID)
 
 	// Prepare response headers for transparency & explainability
 	w.Header().Set("X-InferenceGate-Selected-Model", selectedModel)

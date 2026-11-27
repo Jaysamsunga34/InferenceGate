@@ -1,0 +1,3 @@
+policy,total_requests,deadline_misses,miss_rate_pct,mean_queue_wait_ms,p95_total_latency_ms
+FIFO,24,19,79.2,963.2,2067.0
+EDF,24,22,91.7,977.0,2146.3
