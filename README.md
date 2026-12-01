@@ -122,7 +122,7 @@ Evaluated across 90 internal held-out prompts and 60 out-of-distribution public 
 - Apple Silicon Mac (macOS ARM64), Python 3.11+, Go 1.22+.
 - Install Python dependencies:
   ```bash
-  pip3 install mlx mlx-lm fastapi uvicorn scikit-learn pandas numpy psutil joblib matplotlib seaborn pytest
+  pip3 install -r requirements.txt
   ```
 
 ### Launch Platform
@@ -161,7 +161,9 @@ python3 benchmarks/benchmark_concurrency_scheduling.py
 
 ---
 
-## Limitations & Third-Party Attribution
+## Security, Privacy & Limitations
+- **Localhost-Only Defaults & Auth**: All services bind to `127.0.0.1` by default; setting `GATEWAY_API_KEY` enables constant-time Bearer authentication. See [SECURITY.md](SECURITY.md) for deployment guidance, generated-code execution limits, and `.joblib` artifact trust requirements.
+- **Prompt Privacy**: Raw prompts and responses are not logged by default (only a truncated SHA-256 hash is stored for request correlation). Setting `require_local: true` strictly excludes external cloud providers across all strategies and fallbacks.
 - **No Continuous Batching**: Single-device MLX serializes GPU execution, keeping aggregate throughput flat (~6.1 req/s) as concurrency rises.
 - **OOD Generalization**: Surface-level features without semantic embeddings under-route unfamiliar OOD GSM8K/SQuAD prompts.
 - **Mock Cloud Simulation**: Hybrid cloud cost experiments use deterministic mock stubs (`is_mock: true`), not live paid cloud APIs.

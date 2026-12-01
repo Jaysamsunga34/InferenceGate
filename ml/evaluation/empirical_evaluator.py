@@ -85,19 +85,24 @@ def extract_python_code(resp: str) -> str:
 
 def run_isolated_unit_test(code_str: str, ground_truth_sig: str) -> dict:
     """
-    Checks AST syntax validity separately from isolated subprocess unit-test execution.
+    Checks AST syntax validity separately from unit-test execution.
+    Untrusted generated-code execution is DISABLED by default for security;
+    set INFERENCEGATE_ALLOW_UNSAFE_CODE_EXEC=1 only in an isolated test environment.
     """
     syntax_valid = False
-    unit_test_passed = False
+    unit_test_passed = None
 
     if not code_str:
-        return {"syntax_valid": False, "unit_test_passed": False}
+        return {"syntax_valid": False, "unit_test_passed": None}
 
     try:
         ast.parse(code_str)
         syntax_valid = True
     except SyntaxError:
-        return {"syntax_valid": False, "unit_test_passed": False}
+        return {"syntax_valid": False, "unit_test_passed": None}
+
+    if os.environ.get("INFERENCEGATE_ALLOW_UNSAFE_CODE_EXEC") != "1":
+        return {"syntax_valid": True, "unit_test_passed": None}
 
     # Extract function name from ground_truth e.g. 'def find_max_0'
     fn_match = re.search(r"def\s+([a-zA-Z0-9_]+)", ground_truth_sig)
@@ -114,13 +119,22 @@ def run_isolated_unit_test(code_str: str, ground_truth_sig: str) -> dict:
     if not test_body:
         return {"syntax_valid": True, "unit_test_passed": False}
 
+    import resource
+
+    def _limit_resources():
+        resource.setrlimit(resource.RLIMIT_CPU, (2, 2))
+        resource.setrlimit(resource.RLIMIT_NPROC, (0, 0))
+
     full_script = f"import math\n{code_str}\n\n{test_body}\nprint('PASS')\n"
+    unit_test_passed = False
     try:
         with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as tf:
             tf.write(full_script)
             tmp_path = tf.name
         proc = subprocess.run(
             [sys.executable, "-I", tmp_path],
+            env={},
+            preexec_fn=_limit_resources,
             capture_output=True,
             text=True,
             timeout=2.0,

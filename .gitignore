@@ -7,10 +7,18 @@ __pycache__/
 
 # Virtual environments
 .env
+.env.*
+!.env.example
 .venv
 env/
 venv/
 ENV/
+
+# Private keys & certificates
+*.pem
+*.key
+*.crt
+*.p12
 
 # Go build cache & binaries
 gateway/bin/
@@ -25,15 +33,19 @@ gateway/bin/
 huggingface/
 *.safetensors
 *.bin
+*.gguf
 
-# macOS system files
+# macOS system files & IDEs
 .DS_Store
 .AppleDouble
 .LSOverride
+.vscode/
+.idea/
+.gemini/
 
-# Node
-node_modules/
-dist/
+# Logs & temporary files
+*.log
+/tmp/
 
 # Test and coverage artifacts
 .pytest_cache/

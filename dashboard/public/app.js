@@ -240,17 +240,29 @@ async function loadRequestLogs() {
       const tr = document.createElement("tr");
       tr.className = "hover:bg-slate-800/50 transition";
       const modelShort = (l.selected_model || "auto").split("/").pop();
-      tr.innerHTML = `
-        <td class="py-2.5 px-3 font-mono text-slate-400">${l.id.slice(0, 18)}...</td>
-        <td class="py-2.5 px-3 font-mono text-indigo-400">${l.prompt_hash}</td>
-        <td class="py-2.5 px-3 font-bold text-white">${modelShort}</td>
-        <td class="py-2.5 px-3">${l.strategy}</td>
-        <td class="py-2.5 px-3 font-bold">${l.actual_duration_ms.toFixed(0)} ms</td>
-        <td class="py-2.5 px-3">${l.ttft_ms.toFixed(1)} ms</td>
-        <td class="py-2.5 px-3">${l.tokens_generated}</td>
-        <td class="py-2.5 px-3 text-emerald-400">${l.tokens_per_second.toFixed(1)}</td>
-        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] bg-emerald-900/60 text-emerald-300 border border-emerald-500/30">200 OK</span></td>
-      `;
+      const cells = [
+        { text: `${(l.id || "").slice(0, 18)}...`, cls: "py-2.5 px-3 font-mono text-slate-400" },
+        { text: l.prompt_hash || "", cls: "py-2.5 px-3 font-mono text-indigo-400" },
+        { text: modelShort, cls: "py-2.5 px-3 font-bold text-white" },
+        { text: l.strategy || "", cls: "py-2.5 px-3" },
+        { text: `${(l.actual_duration_ms || 0).toFixed(0)} ms`, cls: "py-2.5 px-3 font-bold" },
+        { text: `${(l.ttft_ms || 0).toFixed(1)} ms`, cls: "py-2.5 px-3" },
+        { text: String(l.tokens_generated || 0), cls: "py-2.5 px-3" },
+        { text: (l.tokens_per_second || 0).toFixed(1), cls: "py-2.5 px-3 text-emerald-400" },
+      ];
+      cells.forEach(c => {
+        const td = document.createElement("td");
+        td.className = c.cls;
+        td.textContent = c.text;
+        tr.appendChild(td);
+      });
+      const statusTd = document.createElement("td");
+      statusTd.className = "py-2.5 px-3";
+      const badge = document.createElement("span");
+      badge.className = "px-2 py-0.5 rounded text-[10px] bg-emerald-900/60 text-emerald-300 border border-emerald-500/30";
+      badge.textContent = "200 OK";
+      statusTd.appendChild(badge);
+      tr.appendChild(statusTd);
       tbody.appendChild(tr);
     });
   } catch (err) {

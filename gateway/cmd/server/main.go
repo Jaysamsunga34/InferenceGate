@@ -2,12 +2,14 @@ package main
 
 import (
 	"context"
+	"crypto/subtle"
 	"fmt"
 	"io"
 	"log"
 	"net/http"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -22,7 +24,12 @@ import (
 
 func main() {
 	cfg := config.LoadConfig()
-	log.Printf("[InferenceGate Gateway] Starting on :%d...", cfg.Port)
+	bindHost := os.Getenv("BIND_HOST")
+	if bindHost == "" {
+		bindHost = "127.0.0.1"
+	}
+	listenAddr := fmt.Sprintf("%s:%d", bindHost, cfg.Port)
+	log.Printf("[InferenceGate Gateway] Starting on %s (auth=%v)...", listenAddr, cfg.EnableAuth)
 
 	adm := admission.NewAdmissionController(cfg.RateLimitRPS, cfg.RateLimitBurst)
 	prov := providers.NewInferenceClient(cfg.InferenceBackendURL)
@@ -32,24 +39,26 @@ func main() {
 	handler := api.NewGatewayHandler(cfg, adm, prov, rtr, sched)
 
 	mux := http.NewServeMux()
+	protect := func(next http.HandlerFunc) http.HandlerFunc {
+		return corsMiddleware(authMiddleware(cfg, next))
+	}
 
 	// OpenAI-compatible endpoints
-	mux.HandleFunc("/v1/chat/completions", corsMiddleware(handler.HandleChatCompletions))
-	mux.HandleFunc("/v1/models", corsMiddleware(handler.HandleListModels))
+	mux.HandleFunc("/v1/chat/completions", protect(handler.HandleChatCompletions))
+	mux.HandleFunc("/v1/models", protect(handler.HandleListModels))
 
 	// Operational and telemetry endpoints
 	mux.HandleFunc("/health", corsMiddleware(handler.HandleHealth))
 	mux.HandleFunc("/ready", corsMiddleware(handler.HandleReady))
-	mux.Handle("/metrics", telemetry.GlobalMetrics)
+	mux.Handle("/metrics", authMiddleware(cfg, telemetry.GlobalMetrics.ServeHTTP))
 
 	// InferenceGate platform APIs
-	mux.HandleFunc("/api/v1/route/preview", corsMiddleware(handler.HandleRoutePreview))
-	mux.HandleFunc("/api/v1/requests", corsMiddleware(handler.HandleRequestsAudit))
-	mux.HandleFunc("/api/v1/system/resources", corsMiddleware(func(w http.ResponseWriter, r *http.Request) {
-		// Proxy to inference backend
+	mux.HandleFunc("/api/v1/route/preview", protect(handler.HandleRoutePreview))
+	mux.HandleFunc("/api/v1/requests", protect(handler.HandleRequestsAudit))
+	mux.HandleFunc("/api/v1/system/resources", protect(func(w http.ResponseWriter, r *http.Request) {
 		resp, err := http.Get(fmt.Sprintf("%s/v1/resources", cfg.InferenceBackendURL))
 		if err != nil {
-			http.Error(w, fmt.Sprintf("Failed to get resources: %v", err), http.StatusServiceUnavailable)
+			http.Error(w, "Inference backend unavailable", http.StatusServiceUnavailable)
 			return
 		}
 		defer resp.Body.Close()
@@ -83,10 +92,11 @@ func main() {
 	})
 
 	server := &http.Server{
-		Addr:         fmt.Sprintf(":%d", cfg.Port),
-		Handler:      mux,
-		ReadTimeout:  120 * time.Second,
-		WriteTimeout: 120 * time.Second,
+		Addr:              listenAddr,
+		Handler:           mux,
+		ReadHeaderTimeout: 10 * time.Second,
+		ReadTimeout:       120 * time.Second,
+		WriteTimeout:      120 * time.Second,
 	}
 
 	go func() {
@@ -95,7 +105,7 @@ func main() {
 		}
 	}()
 
-	log.Printf("[InferenceGate Gateway] Listening on http://127.0.0.1:%d", cfg.Port)
+	log.Printf("[InferenceGate Gateway] Listening on http://%s", listenAddr)
 
 	// Graceful shutdown
 	quit := make(chan os.Signal, 1)
@@ -114,9 +124,32 @@ func main() {
 	log.Println("[InferenceGate Gateway] Server exited cleanly.")
 }
 
-func corsMiddleware(next http.HandlerFunc) http.HandlerFunc {
+func authMiddleware(cfg *config.Config, next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Access-Control-Allow-Origin", "*")
+		if !cfg.EnableAuth || r.Method == http.MethodOptions {
+			next(w, r)
+			return
+		}
+		authHeader := r.Header.Get("Authorization")
+		token := strings.TrimPrefix(authHeader, "Bearer ")
+		if authHeader == "" || token == authHeader ||
+			subtle.ConstantTimeCompare([]byte(token), []byte(cfg.APIKey)) != 1 {
+			w.Header().Set("Content-Type", "application/json")
+			http.Error(w, `{"error":{"message":"unauthorized","type":"auth_error"}}`, http.StatusUnauthorized)
+			return
+		}
+		next(w, r)
+	}
+}
+
+func corsMiddleware(next http.HandlerFunc) http.HandlerFunc {
+	allowOrigin := os.Getenv("CORS_ALLOW_ORIGIN")
+	if allowOrigin == "" {
+		allowOrigin = "http://localhost:8080"
+	}
+	return func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Access-Control-Allow-Origin", allowOrigin)
+		w.Header().Set("Vary", "Origin")
 		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
 		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-InferenceGate-Strategy")
 		if r.Method == http.MethodOptions {
