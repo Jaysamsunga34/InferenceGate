@@ -24,8 +24,10 @@ def train_empirical_latency_predictor():
     if not os.path.exists(DATA_PATH):
         raise FileNotFoundError(f"Empirical data not found at {DATA_PATH}")
 
-    df = pd.read_csv(DATA_PATH)
-    print(f"Loaded {len(df)} genuine empirical inference telemetry records.")
+    df_all = pd.read_csv(DATA_PATH)
+    # Strictly exclude external_public_60 from training/tuning
+    df = df_all[df_all["dataset"] == "internal_heldout_90"].copy()
+    print(f"Loaded {len(df)} internal empirical telemetry records (excluded {len(df_all) - len(df)} external held-out records).")
 
     features = [
         "model_params_b",

@@ -2,17 +2,17 @@
   {
     "policy": "FIFO",
     "total_requests": 24,
-    "deadline_misses": 19,
-    "miss_rate_pct": 79.2,
-    "mean_queue_wait_ms": 963.2,
-    "p95_total_latency_ms": 2067.0
+    "deadline_misses": 21,
+    "miss_rate_pct": 87.5,
+    "mean_queue_wait_ms": 2290.7,
+    "p95_total_latency_ms": 5311.8
   },
   {
     "policy": "EDF",
     "total_requests": 24,
-    "deadline_misses": 22,
-    "miss_rate_pct": 91.7,
-    "mean_queue_wait_ms": 977.0,
-    "p95_total_latency_ms": 2146.3
+    "deadline_misses": 23,
+    "miss_rate_pct": 95.8,
+    "mean_queue_wait_ms": 2515.2,
+    "p95_total_latency_ms": 5437.3
   }
 ]

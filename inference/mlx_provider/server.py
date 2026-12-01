@@ -59,23 +59,29 @@ def get_or_load_model(identifier: str):
     if not MLX_INSTALLED:
         raise RuntimeError("MLX is not installed or Metal is unavailable.")
 
-    # Check admission
+    # Check admission and reserve atomically during model load
     required_bytes = (spec.memory_footprint_mb * 1024 * 1024) if spec else 800 * 1024 * 1024
-    admission = resource_monitor.check_memory_admission(required_bytes)
+    admission = resource_monitor.check_and_reserve(required_bytes)
 
     # If memory is tight or cache is at capacity, evict LRU model
     if not admission["admissible"] or len(LOADED_MODELS) >= MAX_LOADED_MODELS:
+        if admission["admissible"] and admission.get("reservation_id"):
+            resource_monitor.release_reservation(admission["reservation_id"])
+            admission["reservation_id"] = None
+
         if LOADED_MODELS:
             lru_id = min(LOADED_MODELS.keys(), key=lambda k: LOADED_MODELS[k]["last_used"])
             unload_model(lru_id)
 
         # Re-check admission after eviction
-        admission = resource_monitor.check_memory_admission(required_bytes)
+        admission = resource_monitor.check_and_reserve(required_bytes)
         if not admission["admissible"]:
             raise HTTPException(
                 status_code=503,
                 detail=f"Resource Admission Rejected: {admission['reason']}"
             )
+
+    res_id = admission.get("reservation_id")
 
     # Perform actual load
     print(f"[InferenceGate] Loading model: {model_id} onto Apple Metal GPU...")
@@ -84,6 +90,8 @@ def get_or_load_model(identifier: str):
         model, tokenizer = mlx_load(model_id)
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to load model {model_id}: {str(e)}")
+    finally:
+        resource_monitor.release_reservation(res_id)
 
     load_time = time.time() - t0
     print(f"[InferenceGate] Model {model_id} loaded in {load_time:.2f}s")
@@ -184,13 +192,17 @@ def api_unload_model(payload: Dict[str, str]):
     return {"status": "unloaded", "model_id": real_id}
 
 
-async def stream_mlx_tokens(model, tokenizer, prompt_text: str, max_tokens: int, temperature: float) -> AsyncGenerator[str, None]:
+async def stream_mlx_tokens(request: Request, model, tokenizer, prompt_text: str, max_tokens: int, temperature: float) -> AsyncGenerator[str, None]:
     t0 = time.time()
     ttft = None
     token_count = 0
 
     try:
         for response in stream_generate(model, tokenizer, prompt=prompt_text, max_tokens=max_tokens):
+            if await request.is_disconnected():
+                print("[InferenceGate] Client disconnected; halting MLX token generation.")
+                break
+
             if ttft is None:
                 ttft = (time.time() - t0) * 1000.0
 
@@ -329,7 +341,7 @@ async def generate(req: GenerateRequest):
 
 
 @app.post("/v1/generate_stream")
-async def generate_stream(req: GenerateRequest):
+async def generate_stream(req: GenerateRequest, request: Request):
     spec = model_registry.get(req.model)
     is_mock = spec and not spec.is_local
 
@@ -348,7 +360,7 @@ async def generate_stream(req: GenerateRequest):
     prompt_text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
 
     return StreamingResponse(
-        stream_mlx_tokens(model, tokenizer, prompt_text, req.max_tokens, req.temperature),
+        stream_mlx_tokens(request, model, tokenizer, prompt_text, req.max_tokens, req.temperature),
         media_type="text/event-stream"
     )
 

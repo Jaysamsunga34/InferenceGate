@@ -1,4 +1,4 @@
-concurrency,requests_completed,wall_clock_seconds,completion_throughput_rps,aggregate_tokens_per_sec,p50_latency_ms,p95_latency_ms,tokens_per_request,runtime_behavior
-1,16,3.511,4.56,291.7,220.03,220.06,64,Metal Command Queue Time-Slicing (Memory Bandwidth Contention)
-2,16,2.066,7.74,495.6,258.52,258.74,64,Metal Command Queue Time-Slicing (Memory Bandwidth Contention)
-4,16,1.344,11.9,761.8,335.58,336.21,64,Metal Command Queue Time-Slicing (Memory Bandwidth Contention)
+concurrency,requests_completed,wall_clock_seconds,total_tokens_generated,mean_tokens_per_req,completion_throughput_rps,aggregate_tokens_per_sec,p50_latency_ms,p95_latency_ms,measurement_type
+1,8,1.329,384,48.0,6.02,289.0,165.55,170.34,Genuine live MLX inference via Go Gateway
+2,8,1.308,384,48.0,6.12,293.6,326.04,328.97,Genuine live MLX inference via Go Gateway
+4,8,1.311,384,48.0,6.1,292.8,655.18,763.11,Genuine live MLX inference via Go Gateway

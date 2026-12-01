@@ -23,6 +23,7 @@ type Task struct {
 	Priority  int
 	Deadline  time.Time
 	CreatedAt time.Time
+	Ctx       context.Context
 	Execute   func(ctx context.Context) error
 	Done      chan error
 	index     int
@@ -107,6 +108,9 @@ func (s *InferenceScheduler) Submit(ctx context.Context, task *Task) error {
 	task.Done = make(chan error, 1)
 	if task.CreatedAt.IsZero() {
 		task.CreatedAt = time.Now()
+	}
+	if task.Ctx == nil {
+		task.Ctx = ctx
 	}
 
 	if s.policy == PolicyFIFO {
@@ -194,7 +198,11 @@ func (s *InferenceScheduler) dispatchLoop() {
 				return
 			}
 
-			err := t.Execute(context.Background())
+			execCtx := t.Ctx
+			if execCtx == nil {
+				execCtx = context.Background()
+			}
+			err := t.Execute(execCtx)
 			t.Done <- err
 		}(task)
 	}

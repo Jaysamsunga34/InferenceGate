@@ -1,20 +1,20 @@
 {
   "Baseline_Heuristic": {
-    "mae_ms": 94.74,
-    "rmse_ms": 128.71,
-    "r2_score": 0.3638,
+    "mae_ms": 218.22,
+    "rmse_ms": 292.47,
+    "r2_score": 0.2027,
     "provenance": "Rule heuristic on output tokens"
   },
   "Ridge_Regression": {
-    "mae_ms": 31.76,
-    "rmse_ms": 42.65,
-    "r2_score": 0.9301,
+    "mae_ms": 60.26,
+    "rmse_ms": 90.8,
+    "r2_score": 0.9231,
     "provenance": "Linear model on genuine Metal GPU telemetry"
   },
   "Gradient_Boosting_Regressor": {
-    "mae_ms": 38.79,
-    "rmse_ms": 65.97,
-    "r2_score": 0.8329,
+    "mae_ms": 31.83,
+    "rmse_ms": 46.81,
+    "r2_score": 0.9796,
     "provenance": "Ensemble regressor on genuine Metal GPU telemetry"
   }
 }

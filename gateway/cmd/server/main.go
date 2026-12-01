@@ -58,8 +58,20 @@ func main() {
 	}))
 
 	// Serve Static Dashboard & Experiment Figures
-	dashboardDir := "/Users/jayadityashah/.gemini/antigravity/scratch/InferenceGate/dashboard/public"
-	figuresDir := "/Users/jayadityashah/.gemini/antigravity/scratch/InferenceGate/experiments/figures"
+	dashboardDir := os.Getenv("DASHBOARD_DIR")
+	if dashboardDir == "" {
+		dashboardDir = "./dashboard/public"
+		if _, err := os.Stat(dashboardDir); os.IsNotExist(err) {
+			dashboardDir = "../dashboard/public"
+		}
+	}
+	figuresDir := os.Getenv("FIGURES_DIR")
+	if figuresDir == "" {
+		figuresDir = "./experiments/figures"
+		if _, err := os.Stat(figuresDir); os.IsNotExist(err) {
+			figuresDir = "../experiments/figures"
+		}
+	}
 	mux.Handle("/figures/", http.StripPrefix("/figures/", http.FileServer(http.Dir(figuresDir))))
 	mux.Handle("/dashboard/", http.StripPrefix("/dashboard/", http.FileServer(http.Dir(dashboardDir))))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {

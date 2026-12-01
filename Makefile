@@ -1,6 +1,6 @@
 .PHONY: all build build-gateway train run-mlx run-router run-gateway run-all stop-all test test-go test-py benchmark clean
 
-GO ?= /Users/jayadityashah/.gemini/antigravity/scratch/tools/go/bin/go
+GO ?= go
 PYTHON ?= python3
 
 all: build

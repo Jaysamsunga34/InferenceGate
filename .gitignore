@@ -39,3 +39,7 @@ dist/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Tracking DB and large response caches
+experiments/tracking/*.db
+experiments/cache/

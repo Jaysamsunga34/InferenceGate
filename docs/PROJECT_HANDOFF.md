@@ -93,8 +93,8 @@ This regenerates all CSV files in `experiments/results/` and figures in `experim
 
 ### Run Test Suites
 ```bash
-# Go unit tests
-cd gateway && /Users/jayadityashah/.gemini/antigravity/scratch/tools/go/bin/go test -v ./tests/...
+# Go unit tests (with race detector)
+cd gateway && go test -race -v ./tests/...
 
 # Python integration tests
 python3 -m pytest tests/integration/test_pipeline.py -v

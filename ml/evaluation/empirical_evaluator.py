@@ -1,8 +1,15 @@
 """
-Empirical Evaluator & Scoring Harness for InferenceGate.
-Executes genuine local inference across candidate models (`qwen-0.5b-4bit`, `qwen-0.5b-8bit`, `qwen-1.5b-4bit`)
-on benchmark prompts. Employs local response caching, objective scoring (math extraction,
-code ast verification, category matching), and captures real inference telemetry.
+Empirical Evaluator & Objective Scoring Harness for InferenceGate.
+Executes genuine local inference across candidate models:
+- mlx-community/Qwen2.5-0.5B-Instruct-4bit
+- mlx-community/Qwen2.5-0.5B-Instruct-8bit
+- mlx-community/Qwen2.5-1.5B-Instruct-4bit
+
+Implements task-specific objective scoring:
+- math_reasoning: exact numerical match (supports GSM8K '#### <num>' and final number extraction)
+- coding: isolated subprocess unit-test execution with timeout + separate syntax validity metric
+- classification: exact category match
+- question_answering & summarization & general: token-level F1 against ground truth
 """
 
 import os
@@ -11,10 +18,12 @@ import re
 import ast
 import json
 import time
+import subprocess
+import tempfile
 import pandas as pd
 
 import mlx.core as mx
-from mlx_lm import load, generate
+from mlx_lm import load, stream_generate
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 CACHE_DIR = os.path.join(BASE_DIR, "experiments/cache")
@@ -22,13 +31,27 @@ RESULTS_DIR = os.path.join(BASE_DIR, "experiments/results")
 os.makedirs(CACHE_DIR, exist_ok=True)
 os.makedirs(RESULTS_DIR, exist_ok=True)
 
-CACHE_FILE = os.path.join(CACHE_DIR, "model_responses_cache.json")
+CACHE_FILE = os.path.join(CACHE_DIR, "model_responses_cache_v2.json")
 
 CANDIDATE_MODELS = [
-    {"id": "mlx-community/Qwen2.5-0.5B-Instruct-4bit", "short": "qwen-0.5b-4bit", "params": 0.5, "quant": 4, "is_local": 1},
-    {"id": "mlx-community/Qwen2.5-0.5B-Instruct-8bit", "short": "qwen-0.5b-8bit", "params": 0.5, "quant": 8, "is_local": 1},
-    {"id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit", "short": "qwen-1.5b-4bit", "params": 1.5, "quant": 4, "is_local": 1},
+    {"id": "mlx-community/Qwen2.5-0.5B-Instruct-4bit", "short": "qwen-0.5b-4bit", "params": 0.5, "quant": 4, "is_local": 1, "mem_mb": 325.4},
+    {"id": "mlx-community/Qwen2.5-0.5B-Instruct-8bit", "short": "qwen-0.5b-8bit", "params": 0.5, "quant": 8, "is_local": 1, "mem_mb": 548.1},
+    {"id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit", "short": "qwen-1.5b-4bit", "params": 1.5, "quant": 4, "is_local": 1, "mem_mb": 935.8},
 ]
+
+# Deterministic unit tests keyed by coding function base name
+CODING_UNIT_TESTS = {
+    "find_max": "assert {fn}([1, 5, 3, 9, 2]) == 9\nassert {fn}([-5, -1, -10]) == -1",
+    "is_palindrome": "assert {fn}('Racecar') == True\nassert {fn}('hello') == False",
+    "count_vowels": "assert {fn}('hello world') == 3\nassert {fn}('xyz') == 0",
+    "reverse_list": "a = [1, 2, 3]; {fn}(a); assert a == [3, 2, 1]",
+    "filter_evens": "assert {fn}([1, 2, 3, 4, 5, 6]) == [2, 4, 6]",
+    "sum_multiples": "assert {fn}(10) == 23 or {fn}(9) == 23",
+    "remove_duplicates": "assert {fn}([1, 2, 2, 3, 1]) == [1, 2, 3]",
+    "two_sum": "assert sorted({fn}([2, 7, 11, 15], 9)) == [0, 1]",
+    "binary_search": "assert {fn}([1, 3, 5, 7, 9], 5) == 2\nassert {fn}([1, 3, 5], 4) == -1",
+    "merge_intervals": "assert {fn}([[1,3],[2,6],[8,10]]) == [[1,6],[8,10]]",
+}
 
 
 def load_cache():
@@ -46,99 +69,142 @@ def save_cache(cache):
         json.dump(cache, f, indent=2)
 
 
-def evaluate_response(category: str, prompt: str, response: str, ground_truth: str) -> float:
-    """Computes genuine task-specific objective correctness score in [0.0, 1.0]."""
+def extract_python_code(resp: str) -> str:
+    code_blocks = re.findall(r"```(?:python)?\s*(.*?)```", resp, re.DOTALL)
+    if code_blocks:
+        return code_blocks[0].strip()
+    lines = []
+    in_code = False
+    for line in resp.split("\n"):
+        if line.strip().startswith("def ") or line.strip().startswith("class "):
+            in_code = True
+        if in_code:
+            lines.append(line)
+    return "\n".join(lines).strip()
+
+
+def run_isolated_unit_test(code_str: str, ground_truth_sig: str) -> dict:
+    """
+    Checks AST syntax validity separately from isolated subprocess unit-test execution.
+    """
+    syntax_valid = False
+    unit_test_passed = False
+
+    if not code_str:
+        return {"syntax_valid": False, "unit_test_passed": False}
+
+    try:
+        ast.parse(code_str)
+        syntax_valid = True
+    except SyntaxError:
+        return {"syntax_valid": False, "unit_test_passed": False}
+
+    # Extract function name from ground_truth e.g. 'def find_max_0'
+    fn_match = re.search(r"def\s+([a-zA-Z0-9_]+)", ground_truth_sig)
+    if not fn_match:
+        return {"syntax_valid": True, "unit_test_passed": False}
+
+    fn_name = fn_match.group(1)
+    test_body = None
+    for base_key, tmpl in CODING_UNIT_TESTS.items():
+        if fn_name.startswith(base_key):
+            test_body = tmpl.format(fn=fn_name)
+            break
+
+    if not test_body:
+        return {"syntax_valid": True, "unit_test_passed": False}
+
+    full_script = f"import math\n{code_str}\n\n{test_body}\nprint('PASS')\n"
+    try:
+        with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as tf:
+            tf.write(full_script)
+            tmp_path = tf.name
+        proc = subprocess.run(
+            [sys.executable, "-I", tmp_path],
+            capture_output=True,
+            text=True,
+            timeout=2.0,
+        )
+        if proc.returncode == 0 and "PASS" in proc.stdout:
+            unit_test_passed = True
+    except Exception:
+        unit_test_passed = False
+    finally:
+        if "tmp_path" in locals() and os.path.exists(tmp_path):
+            os.remove(tmp_path)
+
+    return {"syntax_valid": syntax_valid, "unit_test_passed": unit_test_passed}
+
+
+def evaluate_response(category: str, response: str, ground_truth: str) -> dict:
+    """Computes genuine task-specific objective metrics."""
     resp_clean = response.strip()
+    syntax_valid = None
+    unit_test_passed = None
 
     if category == "math_reasoning":
-        # Extract last number or target number from response
-        gt_nums = re.findall(r"[-+]?\d*\.\d+|\d+", ground_truth)
+        gt_clean = ground_truth.replace(",", "").strip()
+        gt_nums = re.findall(r"[-+]?\d*\.\d+|\d+", gt_clean)
         if not gt_nums:
-            return 1.0 if ground_truth.lower() in resp_clean.lower() else 0.0
-        gt_val = float(gt_nums[0])
-
-        resp_nums = re.findall(r"[-+]?\d*\.\d+|\d+", resp_clean)
-        if not resp_nums:
-            return 0.0
-
-        # Check if ground truth number appears in extracted numbers (especially near end)
-        for num_str in reversed(resp_nums[-4:]):
-            try:
-                if abs(float(num_str) - gt_val) < 0.15:
-                    return 1.0
-            except ValueError:
-                continue
-        return 0.0
+            score = 1.0 if gt_clean.lower() in resp_clean.lower() else 0.0
+        else:
+            gt_val = float(gt_nums[-1])
+            resp_no_comma = resp_clean.replace(",", "")
+            resp_nums = re.findall(r"[-+]?\d*\.\d+|\d+", resp_no_comma)
+            score = 0.0
+            for num_str in reversed(resp_nums[-4:]):
+                try:
+                    if abs(float(num_str) - gt_val) < 1e-2:
+                        score = 1.0
+                        break
+                except ValueError:
+                    continue
 
     elif category == "coding":
-        # Check if response contains valid Python code block or syntax
-        code_blocks = re.findall(r"```python(.*?)```", resp_clean, re.DOTALL)
-        code_to_check = code_blocks[0] if code_blocks else resp_clean
-
-        # Filter out obvious conversational lines if unblocked
-        lines = [line for line in code_to_check.split("\n") if not line.startswith("Here") and not line.startswith("This")]
-        testable_code = "\n".join(lines)
-
-        score = 0.0
-        try:
-            ast.parse(testable_code)
-            score += 0.50  # Valid AST syntax
-        except SyntaxError:
-            pass
-
-        # Check for function definition and return statement
-        if "def " in resp_clean:
-            score += 0.25
-        if "return " in resp_clean:
-            score += 0.25
-
-        return min(1.0, score)
+        code_str = extract_python_code(resp_clean)
+        res = run_isolated_unit_test(code_str, ground_truth)
+        syntax_valid = res["syntax_valid"]
+        unit_test_passed = res["unit_test_passed"]
+        score = 1.0 if unit_test_passed else 0.0
 
     elif category == "classification":
-        # Check if ground truth class appears in response
         gt_clean = ground_truth.strip().lower()
         resp_lower = resp_clean.lower()
-        if gt_clean in resp_lower:
-            return 1.0
-        return 0.0
+        score = 1.0 if gt_clean in resp_lower else 0.0
 
     else:
-        # Question answering, summarization, general: keyword & token overlap F1
+        # QA, summarization, general: token-level F1
         gt_tokens = set(re.findall(r"\w+", ground_truth.lower()))
         resp_tokens = set(re.findall(r"\w+", resp_clean.lower()))
         if not gt_tokens or not resp_tokens:
-            return 0.0
+            score = 0.0
+        else:
+            common = gt_tokens.intersection(resp_tokens)
+            precision = len(common) / len(resp_tokens)
+            recall = len(common) / len(gt_tokens)
+            score = (2 * precision * recall / (precision + recall)) if (precision + recall) > 0 else 0.0
 
-        common = gt_tokens.intersection(resp_tokens)
-        precision = len(common) / len(resp_tokens)
-        recall = len(common) / len(gt_tokens)
-        f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) > 0 else 0.0
-        # Boost if key phrases match
-        return min(1.0, f1 * 1.8)
+    success = 1 if (score >= 0.50 if category != "question_answering" else score >= 0.25) else 0
+    return {
+        "objective_score": round(float(score), 4),
+        "success": success,
+        "syntax_valid": syntax_valid,
+        "unit_test_passed": unit_test_passed,
+    }
 
 
-def run_empirical_evaluation(prompts_file: str, max_samples_per_model: int = 50):
-    with open(prompts_file) as f:
-        prompts = json.load(f)
-
-    # Subsample stratified subset for benchmark evaluation
-    selected_prompts = prompts[:max_samples_per_model]
+def evaluate_dataset(prompts_list: list, dataset_label: str) -> pd.DataFrame:
     cache = load_cache()
     records = []
 
-    print(f"Starting empirical evaluation over {len(selected_prompts)} prompts across {len(CANDIDATE_MODELS)} models...")
+    print(f"\nEvaluating [{dataset_label}] ({len(prompts_list)} prompts) across {len(CANDIDATE_MODELS)} local models...")
 
     for m_meta in CANDIDATE_MODELS:
         model_id = m_meta["id"]
         short = m_meta["short"]
-        print(f"\n--- Evaluating Model: {short} ({model_id}) ---")
+        model, tokenizer = None, None
 
-        # Load model onto Metal GPU
-        t_load = time.perf_counter()
-        model, tokenizer = load(model_id)
-        load_sec = time.perf_counter() - t_load
-
-        for idx, p in enumerate(selected_prompts):
+        for idx, p in enumerate(prompts_list):
             p_id = p["id"]
             cache_key = f"{short}_{p_id}"
 
@@ -147,19 +213,33 @@ def run_empirical_evaluation(prompts_file: str, max_samples_per_model: int = 50)
                 resp_text = cached["response"]
                 dur_ms = cached["duration_ms"]
                 ttft_ms = cached["ttft_ms"]
+                tokens_in = cached["tokens_in"]
                 tokens_out = cached["tokens_out"]
                 tps = cached["tps"]
             else:
+                if model is None:
+                    print(f"  Loading {short} onto Apple Metal GPU...")
+                    model, tokenizer = load(model_id)
+
                 messages = [{"role": "user", "content": p["prompt"]}]
                 prompt_text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
                 tokens_in = len(tokenizer.encode(prompt_text))
+                max_tok = 160 if p["category"] == "math_reasoning" else 96
 
                 t0 = time.perf_counter()
-                resp_text = generate(model, tokenizer, prompt=prompt_text, max_tokens=64, verbose=False)
+                ttft = None
+                out_chunks = []
+                tokens_out = 0
+                for chunk in stream_generate(model, tokenizer, prompt=prompt_text, max_tokens=max_tok):
+                    if ttft is None:
+                        ttft = (time.perf_counter() - t0) * 1000.0
+                    out_chunks.append(chunk.text)
+                    tokens_out += 1
+
                 dur_ms = (time.perf_counter() - t0) * 1000.0
-                tokens_out = len(tokenizer.encode(resp_text))
+                ttft_ms = ttft if ttft is not None else dur_ms
+                resp_text = "".join(out_chunks)
                 tps = (tokens_out / (dur_ms / 1000.0)) if dur_ms > 0 else 0.0
-                ttft_ms = dur_ms * 0.15  # Estimated TTFT share
 
                 cache[cache_key] = {
                     "response": resp_text,
@@ -170,61 +250,76 @@ def run_empirical_evaluation(prompts_file: str, max_samples_per_model: int = 50)
                     "tps": round(tps, 2),
                 }
 
-            # Objective score calculation
-            score = evaluate_response(p["category"], p["prompt"], resp_text, p["ground_truth"])
-            success = 1 if score >= 0.50 else 0
-
+            eval_res = evaluate_response(p["category"], resp_text, p["ground_truth"])
             records.append({
+                "dataset": dataset_label,
+                "source_dataset": p.get("source_dataset", "internal_synthetic"),
                 "prompt_id": p_id,
                 "model_id": model_id,
                 "short_name": short,
                 "category": p["category"],
                 "prompt_length": p["char_length"],
                 "estimated_tokens": p["estimated_tokens"],
+                "actual_tokens_in": tokens_in,
+                "actual_tokens_out": tokens_out,
                 "model_params_b": m_meta["params"],
                 "model_quant_bits": m_meta["quant"],
                 "model_is_local": 1,
-                "actual_tokens_out": tokens_out,
-                "measured_duration_ms": dur_ms,
-                "measured_ttft_ms": ttft_ms,
-                "measured_tps": tps,
-                "objective_score": round(score, 4),
-                "success": success,
+                "peak_metal_mb": m_meta["mem_mb"],
+                "measured_duration_ms": round(dur_ms, 2),
+                "measured_ttft_ms": round(ttft_ms, 2),
+                "measured_tps": round(tps, 2),
+                "objective_score": eval_res["objective_score"],
+                "success": eval_res["success"],
+                "syntax_valid": eval_res["syntax_valid"],
+                "unit_test_passed": eval_res["unit_test_passed"],
             })
 
-            if (idx + 1) % 15 == 0 or (idx + 1) == len(selected_prompts):
-                print(f"  Processed {idx + 1}/{len(selected_prompts)} prompts for {short}")
+            if (idx + 1) % 20 == 0 or (idx + 1) == len(prompts_list):
+                print(f"    {short}: {idx + 1}/{len(prompts_list)} evaluated")
 
-        del model
-        del tokenizer
+        if model is not None:
+            del model, tokenizer
+            mx.clear_cache() if hasattr(mx, "clear_cache") else None
         save_cache(cache)
 
-    df = pd.DataFrame(records)
-    csv_path = os.path.join(RESULTS_DIR, "empirical_model_evaluations.csv")
-    json_path = os.path.join(RESULTS_DIR, "empirical_model_evaluations.json")
-    df.to_csv(csv_path, index=False)
-    with open(json_path, "w") as f:
-        json.dump(records, f, indent=2)
+    return pd.DataFrame(records)
 
-    # Print summary
-    summary = df.groupby("short_name").agg({
+
+def main():
+    test_internal_path = os.path.join(BASE_DIR, "ml/datasets/data/test_expanded.json")
+    test_external_path = os.path.join(BASE_DIR, "ml/datasets/data/external_public_test.json")
+
+    with open(test_internal_path) as f:
+        internal_prompts = json.load(f)
+    with open(test_external_path) as f:
+        external_prompts = json.load(f)
+
+    # Evaluate all 90 internal held-out test prompts + all 60 external public test prompts = 150 prompts * 3 models = 450 evaluations!
+    df_internal = evaluate_dataset(internal_prompts, "internal_heldout_90")
+    df_external = evaluate_dataset(external_prompts, "external_public_60")
+
+    df_all = pd.concat([df_internal, df_external], ignore_index=True)
+    out_csv = os.path.join(RESULTS_DIR, "empirical_model_evaluations.csv")
+    df_all.to_csv(out_csv, index=False)
+
+    print("\n" + "=" * 70)
+    print(" EMPIRICAL TASK PERFORMANCE BY MODEL & DATASET")
+    print("=" * 70)
+    print(df_all.groupby(["dataset", "short_name"]).agg({
         "objective_score": "mean",
         "success": "mean",
+        "measured_ttft_ms": "mean",
         "measured_duration_ms": "mean",
         "measured_tps": "mean",
-    }).round(4)
-    print("\n" + "=" * 65)
-    print(" EMPIRICAL EVALUATION OUTCOMES (REAL HARDWARE INFERENCE)")
-    print("=" * 65)
-    print(summary)
-    print(f"Saved evaluations to {csv_path}")
+    }).round(4))
 
-    return df
+    # Coding syntax validity vs unit test pass rate
+    coding_df = df_all[df_all["category"] == "coding"]
+    if not coding_df.empty:
+        print("\n--- Coding Evaluation: Syntax Validity vs Functional Unit Tests ---")
+        print(coding_df.groupby("short_name")[["syntax_valid", "unit_test_passed"]].mean().round(4))
 
 
 if __name__ == "__main__":
-    prompts_file = os.path.join(BASE_DIR, "ml/datasets/data/test_expanded.json")
-    if not os.path.exists(prompts_file):
-        from ml.datasets.expand_benchmark import generate_600_dataset
-        generate_600_dataset()
-    run_empirical_evaluation(prompts_file, max_samples_per_model=45)
+    main()

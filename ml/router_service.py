@@ -144,7 +144,7 @@ def route(req: RouteRequestPayload):
         all_models = [m for m in all_models if m.model_id in req.candidate_models or m.display_name in req.candidate_models]
 
     system_metrics = resource_monitor.get_system_metrics()
-    avail_ram_mb = system_metrics["available_ram_bytes"] // (1024 * 1024)
+    avail_ram_mb = max(0, (system_metrics["available_ram_bytes"] - system_metrics.get("pending_reserved_bytes", 0)) // (1024 * 1024))
 
     assessments = {}
     excluded = {}
@@ -220,8 +220,8 @@ def route(req: RouteRequestPayload):
     else:
         strategy = req.strategy.lower()
         if strategy == "always_strongest":
-            selected = max(feasible_candidates, key=lambda m: assessments[m.model_id]["predicted_quality"])
-            selection_reason = f"Always strongest policy: selected model with peak quality ({assessments[selected.model_id]['predicted_quality']:.2f})"
+            selected = max(feasible_candidates, key=lambda m: (m.quality_score, m.parameters_billion))
+            selection_reason = f"Always strongest policy: selected highest-tier model ({selected.display_name}, base quality {selected.quality_score:.2f})"
 
         elif strategy == "always_cheapest":
             selected = min(feasible_candidates, key=lambda m: assessments[m.model_id]["estimated_cost_usd"])

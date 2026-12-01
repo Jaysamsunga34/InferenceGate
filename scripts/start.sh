@@ -25,7 +25,8 @@ export INFERENCE_BACKEND_URL=http://127.0.0.1:8081
 export ML_ROUTER_URL=http://127.0.0.1:8082
 
 if [ ! -f "$DIR/gateway/bin/gateway" ]; then
-    /Users/jayadityashah/.gemini/antigravity/scratch/tools/go/bin/go build -o "$DIR/gateway/bin/gateway" "$DIR/gateway/cmd/server/main.go"
+    GO_BIN=$(command -v go || echo "go")
+    (cd "$DIR/gateway" && "$GO_BIN" build -o "$DIR/gateway/bin/gateway" ./cmd/server/main.go)
 fi
 
 "$DIR/gateway/bin/gateway" > /tmp/inferencegate_gateway.log 2>&1 &

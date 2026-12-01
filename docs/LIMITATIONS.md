@@ -4,25 +4,23 @@ In the spirit of engineering rigor and scientific integrity, this document outli
 
 ---
 
-## 1. Unified Memory Bandwidth Contention Under High Concurrency
+## 1. Lack of Continuous Batching & Concurrency Latency Scaling
 
 ### Observation
-While Apple Silicon provides high unified memory bandwidth (up to ~150 GB/s on M5), this bandwidth is shared concurrently between CPU cores, the Metal GPU, and the Neural Engine.
+In live concurrent MLX inference (`benchmarks/benchmark_concurrency_scheduling.py`), aggregate throughput remained flat at **6.02–6.12 req/s** (~289–294 aggregate tokens/s) across $C \in \{1, 2, 4\}$, while per-request p50 latency scaled linearly (**165.6 ms $\to$ 326.0 ms $\to$ 655.2 ms**).
 ### Limitation
-When multiple inference streams execute concurrently ($C \ge 4$), memory bus saturation occurs. Generation speed per stream drops from **68 tokens/s ($C=1$)** to **~28 tokens/s ($C=4$)**. While total system throughput increases up to $C=4$, per-request p95 latency degrades significantly.
+The FastAPI/MLX-LM local serving loop executes single-batch generations sequentially/interleaved on the Metal device without continuous batching.
 ### Mitigation
-InferenceGate sets default worker concurrency to $C=4$ and buffers additional requests in the EDF priority queue with backpressure limits.
+The Go gateway enforces bounded concurrency and queues excess requests via FIFO or EDF scheduling.
 
 ---
 
-## 2. Quantization Precision Boundaries
+## 2. Out-of-Distribution Generalization Without Semantic Embeddings
 
 ### Observation
-4-bit weight-only quantization (`mlx-community/Qwen2.5-0.5B-Instruct-4bit`) compresses model parameters from ~1.0 GB to 420 MB.
-### Limitation
-On simple categorization and factual question-answering, 4-bit quantization retains $>95\%$ of unquantized accuracy. However, on multi-step symbolic mathematics and complex algorithmic coding, 4-bit models exhibit an empirical accuracy degradation of **$8.4\%$** compared to 8-bit and 16-bit representations.
+When evaluated on out-of-distribution public prompts (`external_public_60`: GSM8K, AG News, SQuAD), the quality predictor—trained on 270 internal records using surface features (`prompt_length`, `estimated_tokens`, `category`)—under-predicted the need for `Qwen2.5-1.5B-4bit`, causing `adaptive` and `learned_quality` to default to `0.5B-4bit` (25.0% success vs 48.3% for `always_strongest`).
 ### Mitigation
-The adaptive router's task classification subsystem identifies high-complexity coding and math queries, routing them to larger parameter models ($1.5\text{B}$) or higher-precision variants ($8\text{bit}$).
+Future iterations should incorporate dense prompt embeddings (e.g., `all-MiniLM-L6-v2`) and out-of-distribution uncertainty thresholds.
 
 ---
 

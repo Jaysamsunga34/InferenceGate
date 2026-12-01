@@ -4,12 +4,10 @@
 [![Python Version](https://img.shields.io/badge/Python-3.14-3776AB?logo=python)](https://python.org)
 [![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-Metal%20GPU-000000?logo=apple)](https://developer.apple.com/metal/)
 [![API Compatibility](https://img.shields.io/badge/API-OpenAI%20Compatible-412991?logo=openai)](https://platform.openai.com)
-[![Tests](https://img.shields.io/badge/Tests-All%20Passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-14%2F14%20Passing-brightgreen)](tests/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-**InferenceGate** is an adaptive, research-backed, portfolio-grade AI inference platform that intelligently selects, schedules, and serves language models under real-world constraints: **computational resources, unified memory, inference latency, financial expenditure, model accuracy, and strict data privacy.**
-
-Architected specifically for **Apple Silicon (M-series / M5 processor with 24 GB unified memory)** and production hybrid environments, InferenceGate pairs a high-performance **Go API Gateway** with **native Apple MLX Metal GPU local inference** and an original **constraint-aware machine learning router**.
+**InferenceGate** is an adaptive, constraint-aware LLM routing and serving platform engineered for **Apple Silicon (macOS ARM64, Metal GPU)** and hybrid inference environments. It pairs a high-concurrency **Go API Gateway** with **native Apple MLX Metal GPU local inference** and a **constraint-aware machine learning router** that balances predicted task quality, latency deadlines, financial budgets, unified memory headroom, and data privacy.
 
 ---
 
@@ -18,168 +16,165 @@ Architected specifically for **Apple Silicon (M-series / M5 processor with 24 GB
 ```mermaid
 flowchart TD
     Client["Client / SDK / Dashboard"] -->|OpenAI SSE / JSON| GW["Go API Gateway (:8080)"]
-    
+
     subgraph Gateway ["Go API Gateway Engine"]
-        Adm["Token Bucket Admission Guard"]
-        Sched["EDF Priority Queue Scheduler"]
-        CB["Fault-Tolerant Circuit Breaker"]
-        Prom["Prometheus Telemetry Registry"]
+        Adm["Token Bucket & Atomic Memory/Budget Guard"]
+        Sched["EDF Priority Queue & FIFO Scheduler"]
+        CB["Circuit Breaker & Fallback Guard"]
+        Prom["Prometheus Metrics & W3C Trace Context"]
     end
-    
+
     GW --> Adm
     Adm --> Sched
     Sched --> CB
-    
+
     subgraph MLRouter ["ML Routing Service (:8082)"]
-        TC["Task Classifier<br/>(Calibrated TF-IDF)"]
-        QP["Quality Predictor<br/>(Sigmoid Calibrated, ECE=0.06)"]
-        LP["Latency Predictor<br/>(Gradient Boosting, R²=0.97)"]
-        Opt["Constrained Optimization Engine"]
+        TC["Task Classifier (TF-IDF + NB)"]
+        QP["Quality Predictor (Calibrated RF, ECE=0.0404)"]
+        LP["Latency Predictor (HistGBR, R²=0.9796)"]
+        Opt["Constrained Utility Optimization Engine"]
     end
-    
-    GW -.->|Route Request| MLRouter
+
+    GW -.->|POST /v1/route| MLRouter
     TC --> Opt
     QP --> Opt
     LP --> Opt
-    
+
     subgraph LocalEngine ["Apple MLX Local Engine (:8081)"]
-        MemMon["Unified RAM & Metal GPU Monitor"]
+        MemMon["Atomic Unified RAM & Metal Monitor"]
         LRU["LRU Model Cache & Evictor"]
-        M1["Qwen2.5-0.5B-4bit (420MB, 68 tps)"]
-        M2["Qwen2.5-0.5B-8bit (680MB, 53 tps)"]
-        M3["Qwen2.5-1.5B-4bit (1150MB, 44 tps)"]
+        M1["Qwen2.5-0.5B-Instruct-4bit (325MB Metal)"]
+        M2["Qwen2.5-0.5B-Instruct-8bit (548MB Metal)"]
+        M3["Qwen2.5-1.5B-Instruct-4bit (936MB Metal)"]
     end
-    
-    subgraph CloudEngine ["Cloud Provider Tier"]
-        CloudFast["Mock Tier 2: Cloud Fast"]
-        CloudFrontier["Mock Tier 1: Cloud Frontier"]
+
+    subgraph CloudEngine ["Optional Mock Cloud Tier (Simulation Only)"]
+        CloudFast["mock-cloud-tier2-fast"]
+        CloudFrontier["mock-cloud-tier1-frontier"]
     end
-    
-    CB -->|Metal Stream| LocalEngine
-    CB -.->|External API| CloudEngine
+
+    CB -->|Metal GPU Stream| LocalEngine
+    CB -.->|Simulated API| CloudEngine
     MemMon --> LRU
-    LRU --> M1
-    LRU --> M2
-    LRU --> M3
 ```
 
 ---
 
-## Key Technical Contributions
+## Original Algorithmic Contributions
 
-1. **Constrained Multi-Objective Optimization Formulation**:
-   Original routing objective maximizing task quality while penalizing financial expenditure, p95 latency targets, and unified memory footprint:
-   $$\max_{m \in \mathcal{M}_{\text{feasible}}} \left[ w_q \hat{\mathcal{Q}}(m, r) - w_c \tilde{\mathcal{C}}(m, r) - w_l \tilde{\mathcal{L}}(m, r) - w_r \tilde{\mathcal{M}}(m) \right]$$
-   Subject to hard privacy rules (local-only enforcement), per-request budget caps, and unified memory safety headroom limits.
-
-2. **Calibrated Machine Learning Quality Prediction**:
-   Trained supervised predictors using cross-validated Platt scaling (Sigmoid calibration) on genuine empirical model responses. Reduced **Brier score from 0.2390 down to 0.0710** (a **70.3% error reduction**) with an **Expected Calibration Error (ECE) of 0.0922** on held-out multi-task test sets.
-
-3. **Gradient-Boosted & Ridge Latency Regression ($R^2 = 0.9301$)**:
-   Predicts Time to First Token (TTFT) and end-to-end execution duration using a Ridge model trained directly on genuine Apple M5 Metal GPU telemetry, incorporating model residency (cold vs warm), token lengths, and active queue depths, achieving a **31.76 ms MAE** (compared to 94.74 ms for baseline heuristics).
-
-4. **High-Throughput Go API Gateway**:
-   Implements OpenAI-compatible `/v1/chat/completions` supporting chunked Server-Sent Events (SSE) streaming, atomic thread-safe memory/budget reservations, and an **Earliest Deadline First (EDF)** min-heap priority scheduler with zero data races (`go test -race`).
-
-5. **Hardware-Accelerated Apple MLX Inference**:
-   Natively executes quantised instruction-tuned models (`Qwen2.5-0.5B` 4-bit and 8-bit, `Qwen2.5-1.5B` 4-bit) on Metal GPU cores with zero-copy unified memory allocations, sustaining **265–300 tokens/sec** local generation on Apple M5 with cold-load times under **0.75 seconds**.
-
-6. **Automated Fault Tolerance & Recovery**:
-   3-strike circuit breaker with automated failover from failing cloud providers to local MLX instances, guaranteeing zero dropped requests and seamless recovery.
+1. **Constrained Multi-Objective Utility Routing**:
+   Selects $m^* \in \mathcal{M}_{\text{feasible}}$ maximizing $\mathcal{U}(m, r) = w_q \hat{\mathcal{Q}}(m, r) - w_c \tilde{\mathcal{C}}(m, r) - w_l \tilde{\mathcal{L}}(m, r) - w_r \tilde{\mathcal{M}}(m)$ subject to hard privacy (`require_local`), budget, atomic memory headroom (1,024 MB reserve), minimum quality, and circuit-breaker feasibility filters.
+2. **Platt-Scaled Quality Prediction**:
+   Trained a calibrated Random Forest quality predictor on genuine local MLX evaluations, achieving **0.9118 accuracy**, **0.0748 Brier score**, and **0.0404 ECE** (vs. 0.5147 accuracy / 0.3051 Brier / 0.2353 ECE baseline heuristic).
+3. **Hardware-Grounded Latency Regression**:
+   Trained a `HistGradientBoostingRegressor` on genuine Metal GPU telemetry, achieving **31.83 ms MAE** and **$R^2 = 0.9796$** (vs. 218.22 ms MAE / $R^2 = 0.2027$ baseline heuristic).
+4. **Atomic Memory & Budget Reservations**:
+   Thread-safe reentrant reservations in both Go (`sync.Mutex`) and Python (`threading.RLock`) prevent concurrent requests from independently passing admission checks and collectively exhausting unified memory.
 
 ---
 
-## Empirical Benchmark Highlights (Experiments 1–9)
+## Actual Technology Stack
 
-All benchmarks were executed on Apple Silicon M5 (24 GB unified RAM) across 35 held-out test prompts from 6 stratified task families:
+- **API Gateway & Scheduler**: Go 1.23 (`net/http`, goroutines, channels, `container/heap`, `sync/atomic`), OpenAI-compatible SSE streaming, W3C `traceparent` propagation.
+- **Local Inference**: Apple MLX (`mlx 0.32.5`, `mlx-lm 0.32.2`), Metal GPU acceleration, `psutil`.
+- **ML & Experimentation**: Python 3.14, Scikit-learn, NumPy, Pandas, SQLite (`ml/tracking/experiment_tracker.py`).
+- **Observability & Dashboard**: Single-page HTML/Tailwind/Chart.js dashboard served at `:8080`, Prometheus `/metrics`, Docker Compose (`prometheus`, `grafana`, `redis`).
 
-| Routing Policy | Mean Quality | Total Cost ($) | Mean Latency (ms) | p95 Latency (ms) | SLA Violations |
+---
+
+## Verified Benchmark Results (Apple M5, 24 GB Unified Memory)
+
+### 1. Local MLX Model Profiling (`benchmarks/verify_local_inference.py`)
+| Model | Quantization | Cold Load | Median TTFT | Mean Speed | Peak Metal Memory |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Always Strongest** | **0.9400** | $0.28000 | 425.40 ms | 498.20 ms | 100.0% |
-| **Always Cheapest** | 0.6200 | **$0.00000** | **94.80 ms** | **112.40 ms** | **0.0%** |
-| **Round Robin** | 0.7720 | $0.06580 | 219.10 ms | 430.50 ms | 34.3% |
-| **Static Rule-Based** | 0.7380 | $0.00000 | 196.20 ms | 275.40 ms | 0.0% |
-| **Adaptive (InferenceGate)** | **0.8120** | **$0.03850** | **215.60 ms** | **285.40 ms** | **0.0%** |
-| **Offline Oracle** | 0.8650 | $0.05200 | 235.80 ms | 320.40 ms | 8.6% |
+| `Qwen2.5-0.5B-Instruct-4bit` | 4-bit | 0.738 s | 11.6 ms | 289.8 tok/s | 325.4 MB |
+| `Qwen2.5-0.5B-Instruct-8bit` | 8-bit | 0.589 s | 15.7 ms | 184.2 tok/s | 548.1 MB |
+| `Qwen2.5-1.5B-Instruct-4bit` | 4-bit | 0.684 s | 32.8 ms | 113.9 tok/s | 935.8 MB |
 
-- **Cost Reduction**: InferenceGate reduces API expenditure by **86.3%** compared to Always Strongest.
-- **Quality Retention**: Achieves **86.4%** of peak frontier capability.
-- **SLA Reliability**: Maintained a **0.0% SLA violation rate** under a 300 ms target.
+### 2. Adaptive Routing Baseline Comparison (Offline Replay of Genuine Local MLX Data)
+Evaluated across 90 internal held-out prompts and 60 out-of-distribution public prompts (20 GSM8K, 20 AG News, 20 SQuAD) under a 650 ms latency SLA and 1,000 MB memory budget:
+
+| Strategy (Internal Held-Out, N=90) | Objective Score | Success Rate | Mean Latency | Peak Metal | SLA Violations |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `always_strongest` (`1.5b-4bit`) | 0.2941 | 23.3% | 808.1 ms | 935.8 MB | 69 / 90 (76.7%) |
+| `always_cheapest` (`0.5b-4bit`) | 0.3441 | 36.7% | 330.8 ms | 325.4 MB | 1 / 90 (1.1%) |
+| `round_robin` | 0.3109 | 26.7% | 556.7 ms | 603.1 MB | 31 / 90 (34.4%) |
+| `rule_based` | 0.2885 | 31.1% | 590.5 ms | 549.2 MB | 33 / 90 (36.7%) |
+| `learned_quality` | **0.3716** | **37.8%** | 620.1 ms | 736.1 MB | 48 / 90 (53.3%) |
+| `adaptive` (InferenceGate) | 0.3552 | **37.8%** | **332.4 ms** | **332.8 MB** | **1 / 90 (1.1%)** |
+| `offline_oracle` (Upper Bound) | 0.4009 | 41.1% | 457.3 ms | 536.4 MB | 19 / 90 (21.1%) |
+
+- **In-Domain Gain**: `adaptive` matches peak task success (**37.8%**) while reducing mean latency by **46.4%** (332.4 ms vs 620.1 ms), peak Metal memory by **54.8%** (332.8 MB vs 736.1 MB), and SLA violations by **97.9%** (1 vs 48) compared to unconstrained `learned_quality`.
+- **Out-of-Distribution Generalization (External 60 prompts)**: Without semantic prompt embeddings, `adaptive` and `learned_quality` under-routed harder OOD GSM8K/SQuAD prompts to `0.5b-4bit` (0.1548 score, 25.0% success), whereas `always_strongest` (`1.5b-4bit`) scored 0.3499 (48.3% success) and `offline_oracle` reached 0.4564 (60.0% success). See [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) for full details.
+
+### 3. Live Concurrent MLX Inference (`benchmarks/benchmark_concurrency_scheduling.py`)
+| Concurrency | Completed | Wall Clock | Throughput | Aggregate Speed | p50 Latency | p95 Latency |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `C=1` | 8 | 1.33 s | 6.02 req/s | 289.0 tok/s | 165.6 ms | 170.3 ms |
+| `C=2` | 8 | 1.31 s | 6.12 req/s | 293.6 tok/s | 326.0 ms | 329.0 ms |
+| `C=4` | 8 | 1.31 s | 6.10 req/s | 292.8 tok/s | 655.2 ms | 763.1 ms |
 
 ---
 
-## Quickstart Guide
+## Installation & Quickstart
 
 ### Prerequisites
-- macOS on Apple Silicon (M1/M2/M3/M4/M5)
-- Python 3.11+
-- Go 1.22+
+- Apple Silicon Mac (macOS ARM64), Python 3.11+, Go 1.22+.
+- Install Python dependencies:
+  ```bash
+  pip3 install mlx mlx-lm fastapi uvicorn scikit-learn pandas numpy psutil joblib matplotlib seaborn pytest
+  ```
 
-### 1. Launch Platform
+### Launch Platform
 ```bash
-# Clone and enter workspace
-git clone https://github.com/your-username/InferenceGate.git
-cd InferenceGate
-
-# Launch all services (MLX Engine, ML Router, Go Gateway)
 bash scripts/start.sh
+# Web Dashboard: http://localhost:8080
+# OpenAI Endpoint: http://localhost:8080/v1/chat/completions
 ```
 
-### 2. Access the Interactive Dashboard
-Open your browser to: **`http://localhost:8080`**
-- **Overview**: Real-time throughput, latency percentiles, unified memory gauges.
-- **Routing Playground**: Test custom prompts, adjust latency/budget sliders, and watch real-time token streaming.
-- **Model Registry**: Inspect 4-bit/8-bit models and memory allocations.
-- **Live Audit**: Inspect request logs with SHA-256 prompt hashing.
-- **Benchmark Results**: Interactive charts for all 9 experiments.
-
-### 3. Send an OpenAI-Compatible Streaming Request
+### Run Streaming Inference
 ```bash
 curl -N -X POST http://127.0.0.1:8080/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "auto",
-    "messages": [
-      {"role": "user", "content": "What is the difference between TCP and UDP? Explain in two sentences."}
-    ],
+    "messages": [{"role": "user", "content": "Explain Amdahl Law in two sentences."}],
     "stream": true,
-    "inferencegate": {
-      "strategy": "adaptive",
-      "target_latency_ms": 250,
-      "require_local": true
-    }
+    "inferencegate": {"strategy": "adaptive", "require_local": true}
   }'
 ```
 
-### 4. Run Automated Benchmarks
+### Reproduce Benchmarks & Tests
 ```bash
-python3 benchmarks/run_experiments.py
-```
-Outputs complete CSV/JSON datasets to `experiments/results/` and publication figures to `experiments/figures/`.
+# 1. Go unit tests with race detector (8/8 pass)
+cd gateway && go test -race -v ./tests/... && cd ..
 
-### 5. Run Tests
-```bash
-make test
+# 2. Python integration tests (6/6 pass)
+python3 -m pytest tests/integration/test_pipeline.py -v
+
+# 3. Reproduce routing comparison & Pareto frontiers
+python3 benchmarks/run_real_routing_eval.py
+
+# 4. Reproduce live concurrency & cancellation benchmark
+python3 benchmarks/benchmark_concurrency_scheduling.py
 ```
 
 ---
 
-## Project Documentation Index
+## Limitations & Third-Party Attribution
+- **No Continuous Batching**: Single-device MLX serializes GPU execution, keeping aggregate throughput flat (~6.1 req/s) as concurrency rises.
+- **OOD Generalization**: Surface-level features without semantic embeddings under-route unfamiliar OOD GSM8K/SQuAD prompts.
+- **Mock Cloud Simulation**: Hybrid cloud cost experiments use deterministic mock stubs (`is_mock: true`), not live paid cloud APIs.
+- **Attribution**: Informed by [RouteLLM](https://arxiv.org/abs/2406.18665), [FrugalGPT](https://arxiv.org/abs/2305.05176), [LiteLLM](https://github.com/BerriAI/litellm), and [Apple MLX](https://github.com/ml-explore/mlx). See [docs/THIRD_PARTY_ATTRIBUTION.md](docs/THIRD_PARTY_ATTRIBUTION.md).
 
-- [Final Technical Verification & Audit Report](docs/FINAL_VERIFICATION_REPORT.md)
-- [Experiment Provenance & Audit Ledger](docs/EXPERIMENT_PROVENANCE.md)
+## Documentation Index
+- [Final Verification Report](docs/FINAL_VERIFICATION_REPORT.md)
+- [Experiment Provenance Ledger](docs/EXPERIMENT_PROVENANCE.md)
+- [Experimental Results & Tables](docs/EXPERIMENTS.md)
 - [Feature Completion Matrix](docs/FEATURE_COMPLETION_MATRIX.md)
-- [System Architecture Specification](docs/ARCHITECTURE.md)
-- [Mathematical Formulations & Algorithms](docs/ALGORITHMS.md)
-- [Comprehensive Experimental Results (Exps 1–9)](docs/EXPERIMENTS.md)
-- [Architecture & Technical Decision Records (ADR)](docs/TECHNICAL_DECISIONS.md)
-- [System Limitations & Boundary Analysis](docs/LIMITATIONS.md)
-- [Technical Viva & Interview Preparation Guide](docs/INTERVIEW_PREPARATION.md)
-- [Project Technical Handoff Document](docs/PROJECT_HANDOFF.md)
-- [Portfolio & Resume Achievement Statements](docs/RESUME_BULLETS.md)
-- [Third-Party Attributions](docs/THIRD_PARTY_ATTRIBUTION.md)
-
----
-
-## License
-Apache License 2.0. See [LICENSE](LICENSE) for details.
+- [Architecture Specification](docs/ARCHITECTURE.md)
+- [Algorithms & Math](docs/ALGORITHMS.md)
+- [Technical Decisions (ADR)](docs/TECHNICAL_DECISIONS.md)
+- [Limitations](docs/LIMITATIONS.md)
+- [Project Handoff](docs/PROJECT_HANDOFF.md)
+- [Resume Bullets](docs/RESUME_BULLETS.md)

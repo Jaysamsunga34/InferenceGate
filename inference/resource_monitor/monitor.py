@@ -96,7 +96,7 @@ class ResourceMonitor:
                     "projected_usage_pct": round(usage_after_pct, 2),
                     "reason": "OK",
                 }
-            else:
+            if not admissible:
                 return {
                     "admissible": False,
                     "reservation_id": None,
@@ -104,6 +104,24 @@ class ResourceMonitor:
                     "projected_usage_pct": round(usage_after_pct, 2),
                     "reason": f"Atomic admission denied: requires {required_memory_bytes // (1024*1024)}MB, available unreserved {avail // (1024*1024)}MB (Headroom: {self.memory_headroom_bytes // (1024*1024)}MB)",
                 }
+
+    def check_memory_admission(self, required_memory_bytes: int) -> Dict[str, Any]:
+        """Non-reserving read-only check for backwards compatibility."""
+        with self._lock:
+            metrics = self.get_system_metrics()
+            avail = metrics["available_ram_bytes"] - self._total_reserved_bytes
+            admissible = (avail - required_memory_bytes) >= self.memory_headroom_bytes
+            usage_after_pct = ((metrics["used_ram_bytes"] + self._total_reserved_bytes + required_memory_bytes) / metrics["total_ram_bytes"]) * 100.0
+            if usage_after_pct > self.max_ram_usage_pct:
+                admissible = False
+            return {
+                "admissible": admissible,
+                "available_ram_bytes": avail,
+                "required_memory_bytes": required_memory_bytes,
+                "headroom_bytes": self.memory_headroom_bytes,
+                "projected_usage_pct": round(usage_after_pct, 2),
+                "reason": "OK" if admissible else f"Insufficient unified memory: projected {usage_after_pct:.1f}% > limit {self.max_ram_usage_pct}% or headroom violated",
+            }
 
     def release_reservation(self, res_id: Optional[str]) -> None:
         """Atomically releases a previously held memory reservation."""

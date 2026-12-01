@@ -40,8 +40,10 @@ def train_empirical_quality_predictor():
     if not os.path.exists(DATA_PATH):
         raise FileNotFoundError(f"Empirical data not found at {DATA_PATH}")
 
-    df = pd.read_csv(DATA_PATH)
-    print(f"Loaded {len(df)} genuine empirical evaluation records.")
+    df_all = pd.read_csv(DATA_PATH)
+    # Strictly exclude external_public_60 from training/tuning to prevent leakage
+    df = df_all[df_all["dataset"] == "internal_heldout_90"].copy()
+    print(f"Loaded {len(df)} internal empirical evaluation records (excluded {len(df_all) - len(df)} external held-out records).")
 
     # Featurize
     feat_records = []
@@ -80,17 +82,17 @@ def train_empirical_quality_predictor():
     base_brier = brier_score_loss(y_test, base_probs)
     base_ece = compute_ece(y_test.values, base_probs.values)
 
-    # 2. Calibrated Logistic Regression
-    lr = LogisticRegression(max_iter=500, C=1.0, random_state=42)
-    calibrated_lr = CalibratedClassifierCV(estimator=lr, method="sigmoid", cv=3)
-    calibrated_lr.fit(X_train, y_train)
+    # 2. Calibrated Random Forest (captures category x model_params x quant interactions)
+    rf = RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42)
+    calibrated_rf = CalibratedClassifierCV(estimator=rf, method="sigmoid", cv=3)
+    calibrated_rf.fit(X_train, y_train)
 
-    lr_probs = calibrated_lr.predict_proba(X_test)[:, 1]
-    lr_preds = (lr_probs >= 0.30).astype(int)
-    lr_acc = accuracy_score(y_test, lr_preds)
-    lr_brier = brier_score_loss(y_test, lr_probs)
-    lr_auc = roc_auc_score(y_test, lr_probs) if len(set(y_test)) > 1 else 0.5
-    lr_ece = compute_ece(y_test.values, lr_probs)
+    rf_probs = calibrated_rf.predict_proba(X_test)[:, 1]
+    rf_preds = (rf_probs >= 0.35).astype(int)
+    rf_acc = accuracy_score(y_test, rf_preds)
+    rf_brier = brier_score_loss(y_test, rf_probs)
+    rf_auc = roc_auc_score(y_test, rf_probs) if len(set(y_test)) > 1 else 0.5
+    rf_ece = compute_ece(y_test.values, rf_probs)
 
     results = {
         "Baseline_Heuristic": {
@@ -99,12 +101,12 @@ def train_empirical_quality_predictor():
             "ece": round(float(base_ece), 4),
             "provenance": "Rule heuristic on parameter size",
         },
-        "Calibrated_Logistic_Regression": {
-            "accuracy": round(float(lr_acc), 4),
-            "roc_auc": round(float(lr_auc), 4),
-            "brier_score": round(float(lr_brier), 4),
-            "ece": round(float(lr_ece), 4),
-            "provenance": "Trained on genuine Apple Silicon inference results",
+        "Calibrated_Random_Forest": {
+            "accuracy": round(float(rf_acc), 4),
+            "roc_auc": round(float(rf_auc), 4),
+            "brier_score": round(float(rf_brier), 4),
+            "ece": round(float(rf_ece), 4),
+            "provenance": "Trained on genuine Apple Silicon internal inference results",
         }
     }
 
@@ -114,7 +116,7 @@ def train_empirical_quality_predictor():
     for name, r in results.items():
         print(f"Model: {name:32s} | Acc: {r['accuracy']} | Brier: {r['brier_score']} | ECE: {r['ece']}")
 
-    joblib.dump(calibrated_lr, os.path.join(ARTIFACTS_DIR, "quality_predictor.joblib"))
+    joblib.dump(calibrated_rf, os.path.join(ARTIFACTS_DIR, "quality_predictor.joblib"))
     with open(os.path.join(ARTIFACTS_DIR, "quality_predictor_metrics.json"), "w") as f:
         json.dump(results, f, indent=2)
     with open(os.path.join(ARTIFACTS_DIR, "quality_features.json"), "w") as f:
